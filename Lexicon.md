@@ -1,16 +1,25 @@
 In DiaSim, a **lexicon** is an collection of etyma. A lexicon is one of two datasets required to run DiaSim, the other being a cascade. 
 
-Presently there are two lexicon files provided in this repository: FLLex.txt and FLLAPS.txt, both created for Latin-to-French diachronic analysis. Current and future work on the DiaSim project includes creation of new lexicon files for languages other than French.
+Presently there are two publicly available lexicon files provided in this repository: FLLex.txt and FLLAPS.txt, both created for Latin-to-French diachronic analysis. Current and future work on the DiaSim project includes creation of new lexicon files for languages other than French.
 
 ## Lexicon Format
 
 Each line (etymon) in a lexicon file consists of:
 * An input form (corresponding to a starting-point stage of the language)
 * Optionally, one or more "gold" forms (corresponding to "checkpoint" stages)
-* An optional (but recommended) comment clause, initiated with `$`. Comments are ignored by DiaSim; it is conventional to use this space to indicate a human-readable title for the form. This space can also be used for source attribution and notes.
+* An optional (but recommended) comment clause, initiated with `$` and lasting for the remainder of the line. Comments are ignored by the DiaSim application; it is conventional to use this space to indicate a human-readable title for the form. This space can also be used for source attribution and notes.
 
-Spaces MUST be used to delimit ALL functional symbols. Many linguistics symbols are composed of multiple characters: t͡s, kʰ, r̥, etc. In order to enable use of multi-character symbols such as these, DiaSim does not use a one-to-one character-to-symbol correspondence. If characters are not separated by a space, they will be parsed by DiaSim as one symbol.
+Spaces MUST be used to delimit ALL functional symbols. Many phonetic symbols are composed of multiple characters: t͡s, kʰ, r̥, etc.; In order to enable use of multi-character symbols such as these, DiaSim does not use a one-to-one character-to-symbol correspondence. Spaces show where one symbol ends and another begins. If characters are not separated by a space, they will be parsed by DiaSim as one symbol.
 
-## Examples
+Suprasegmentals are regarded as segmental in DiaSim. Stress should be regarded here as a property of a syllable's nucleus, and hence stress marking should be within the symbol for whatever the nucleus is, not separated by a space.
+
+In lexica with more stages than just the input stage, a comma is used to separate each stage. The number of stages per etymon MUST be THE SAME throughout the entire file, and should be the same as the number of stage markers represented in the cascade.
+
+### Example Etymon
+An example of a line from FLLex.txt representing the Modern French word \<oiseau\> (pronounced /wazo/) with two stages (a Classical Latin input stage and a Modern French "gold" stage) as well as a conventional comment:
+```
+ˌɑ w i k ˈe l l u m , w a z o $oiseau. Popeset.
+```
+## Included Lexica
 ### FLLex
 ### FLLAPS
