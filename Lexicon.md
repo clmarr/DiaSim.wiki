@@ -20,6 +20,11 @@ An example of a line from FLLex.txt representing the Modern French word \<oiseau
 ```
 ˌɑ w i k ˈe l l u m , w a z o $oiseau. Popeset.
 ```
+
+The same word in FLLAPS.txt, which contains six stages:
+```
+ˌɑ w i k ˈe l l oː s , ˌɑ w c ˈɛ l l o s , ˌɔ j z ˈɛ ɫ s , w ˌɛ z e̯ ˈa w s , w ˌɛ z ə̯ ˈoː s , w a z o $oiseaux. Unattested in Classical Latin, but this form was inherited across Italo-Western Romance. OFII per s538
+```
 ## Included Lexica
 ### FLLex
 ### FLLAPS
