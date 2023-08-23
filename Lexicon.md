@@ -16,9 +16,10 @@ Suprasegmentals are regarded as segmental in DiaSim. Stress should be regarded h
 In lexica with more stages than just the input stage, a comma is used to separate each stage. The number of stages per etymon MUST be THE SAME throughout the entire file, and should be the same as the number of stage markers represented in the cascade.
 
 ### Example Etymon
-An example of a line from FLLex.txt representing the Modern French word \<oiseau\> (pronounced /wazo/) with two stages (a Classical Latin input stage and a Modern French "gold" stage) as well as a conventional comment:
+An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin input stage and a Modern French "gold" stage) as well as a conventional comment:
+
 ```
-ˌɑ w i k ˈe l l u m , w a z o $oiseau. Popeset.
+ˌɑ w i k ˈe l l oː s , w a z o $oiseaux. Popeset. 
 ```
 
 The same word in FLLAPS.txt, which contains six stages:
