@@ -11,7 +11,7 @@ Each line (etymon) in a lexicon file consists of:
 
 Spaces MUST be used to delimit ALL functional symbols. Many phonemic symbols are composed of multiple characters: t͡s, kʰ, r̥, etc.; In order to enable use of multi-character symbols such as these, DiaSim does not use a one-to-one character-to-symbol correspondence. Spaces show where one symbol ends and another begins. If characters are not separated by a space, they will be parsed by DiaSim as one symbol.
 
-Suprasegmentals are regarded as segmental in DiaSim. Stress should be regarded here as a property of a syllable's nucleus, and hence stress marking should be within the symbol for whatever the nucleus is, not separated by a space.
+Suprasegmentals are regarded as segmental in DiaSim. Stress should be regarded here as a property of a syllable's nucleus, within the same symbol, and hence the stress mark and the nucleus it applies to should not be separated by a space.
 
 In lexica with more stages than just the input stage, a comma is used to separate each stage. The number of stages per etymon MUST be THE SAME throughout the entire file, and should be the same as the number of stage markers represented in the cascade.
 
