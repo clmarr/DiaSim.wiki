@@ -9,7 +9,7 @@ Each line (etymon) in a lexicon file consists of:
 * Optionally, one or more "gold" forms (corresponding to "checkpoint" stages)
 * An optional (but recommended) comment clause, initiated with `$` and lasting for the remainder of the line. Comments are ignored by the DiaSim application; it is conventional to use this space to indicate a human-readable title for the form, source attribution, and any relevant notes.
 
-Spaces MUST be used to delimit ALL functional symbols. Many phonetic symbols are composed of multiple characters: t͡s, kʰ, r̥, etc.; In order to enable use of multi-character symbols such as these, DiaSim does not use a one-to-one character-to-symbol correspondence. Spaces show where one symbol ends and another begins. If characters are not separated by a space, they will be parsed by DiaSim as one symbol.
+Spaces MUST be used to delimit ALL functional symbols. Many phonemic symbols are composed of multiple characters: t͡s, kʰ, r̥, etc.; In order to enable use of multi-character symbols such as these, DiaSim does not use a one-to-one character-to-symbol correspondence. Spaces show where one symbol ends and another begins. If characters are not separated by a space, they will be parsed by DiaSim as one symbol.
 
 Suprasegmentals are regarded as segmental in DiaSim. Stress should be regarded here as a property of a syllable's nucleus, and hence stress marking should be within the symbol for whatever the nucleus is, not separated by a space.
 
