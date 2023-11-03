@@ -43,3 +43,29 @@ What if `h` is dropped intervocalically? The rule to represent this would look s
 `h > ∅ / [-cons] __ [-cons]`
 
 Again, the context is specified. This time, we have both a prior and a posterior context, and they are specified by features rather than individual phones.
+
+## Feature Specification
+
+The format of feature specification is as follows:
+
+- Sets of features must be enclosed in square brackets `[`...`]`. Each set of brackets corresponds to one segment that matches the specified feature(s).
+
+- Every feature must be specified for a value, which can be `+`, `-`, `0`, or any lowercase Greek letter (see 'Alpha-features' below).
+
+    For example, `[+voi]` will match any voiced segment.
+
+- Multiple different features can be specified within one set, delimited by a comma. Do not add a space after this comma.
+
+    For example, `[-son,+cont]` will be used to match a segment that is either a fricative or affricate.
+
+### Alpha-features
+
+As is conventional, lowercase Greek letters can be used in DiaSim as a sort of 'variable' for a feature's value.
+
+Exampleː `[-son] > [αvoi] / [-son,αvoi] __` Specifies that a sonorant following a prior sonorant will take the prior sonorant's value (+/-) for voicing. It is equivalent to the union of two rules `[-son] > [-voi] / [-son,-voi] __` and `[-son] > [+voi] / [-son,+voi] __`.
+
+### Tying Features to Symbols
+
+Feature values are assigned to segments according to the user's symbol definitions file. The default symboldefs.csv contains definitions for most IPA symbols.
+
+For more information on representing segments, see the Symbols wiki page.
