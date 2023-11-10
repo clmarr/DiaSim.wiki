@@ -10,7 +10,7 @@ Each line in a cascade is either a rule or a stage label. The bulk of the cascad
 
 ### Basic Rule Format
 
-Rules are of the type `A > B / C __ D`, where:
+Rules are of the type `A > B` or `A > B / C __ D`, where:
 
 - `A` is the phone to be changed.
 
@@ -19,6 +19,8 @@ Rules are of the type `A > B / C __ D`, where:
 - `C` is the prior context. (_Optional_)
 
 - `D` is the posterior context. (_Optional_)
+
+Spaces must be present between each of these elements.
 
 ### Example 1
 
@@ -56,7 +58,7 @@ The format of feature specification is as follows:
 
 - Multiple different features can be specified within one set, delimited by a comma. Do not add a space after this comma.
 
-    For example, `[-son,+cont]` will be used to match a segment that is either a fricative or affricate.
+    For example, `[-son,-cont]` will be used to match a segment that is a stop or affricate.
 
 ### Alpha-features
 
@@ -69,3 +71,37 @@ Exampleː `[-son] > [αvoi] / [-son,αvoi] __` Specifies that a sonorant followi
 Feature values are assigned to segments according to the user's symbol definitions file. The default symboldefs.csv contains definitions for most IPA symbols.
 
 For more information on representing segments, see the Symbols wiki page.
+
+## Other Symbols
+
+### Null Symbol `∅`
+
+The null symbol is used to represent insertion or deletion in a sound change. In a deletion rule, a sound becomes `∅`. In an insertion rule, `∅` becomes a sound.
+
+### Word Boundary Symbol `#`
+
+The word boundary symbol marks a word boundary. A word boundary occurring in the prior context is a word-initial boundary, while a word boundary occuring in the posterior context is a word-final boundary. For example, a context specified as `/ # __` means the rule will apply only word-initially.
+
+### Amorphous Segmental `@`
+
+The amorphous segmental represents any sound. It can be used to represent changes that do NOT occur in phones that border a word boundary. For example, a context specified as `/ @ __` means the rule will apply anywhere that is NOT word initial.
+
+### Specifying Disjunctions with `{`...`;`...`}`
+
+In cases where multiple rules of the same structure would be needed, the `{`...`;`...`}` notation for disjunctions can be used as a shorthand. The number of disjoined features must be the same on both sides of the `>` sign.
+
+For example, a language might have a debuccalization change where /t/ becomes /ʔ/ and /f/ becomes /h/. These two changes could be expressed with a single disjunctive rule as `{t;f} > {ʔ;h}`.
+
+### Specifying Optional Segments with `(`...`)`
+
+There are three types of optionality parentheses:
+
+- `(`...`)`: Something occurs 0 or 1 times.
+
+- `(`...`)*`: Something occurs 0 or more times.
+
+- `(`...`)+`: Something occurs 1 or more times.
+
+An example rule for illustrating a case of vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
+
+`[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
