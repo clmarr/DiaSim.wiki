@@ -24,7 +24,7 @@ Spaces must be present between each of these elements.
 
 ### Example 1
 
-As an example, say the language you are working with underwent a sound change where /h/ was deleted in all contexts. Your rule would look like this: 
+As an example, say the language you are working with underwent a sound change where /h/ was deleted in all contexts. Your rule would look like this:
 
 `h > ∅`
 
@@ -36,7 +36,7 @@ If instead the h-deletion occurred everywhere except word-initially, the rule wo
 
 `h > ∅ / @ __`
 
-Now, the context is specified. using `@` (DiaSim's "amorphous segmental - see below ), we've said that the change only happens when a sound is present in the word before the `h`.
+Now, the context is specified. using `@` (DiaSim's "amorphous segmental" - see below ), we've said that the change only happens when a sound is present in the word before the `h`.
 
 ### Example 3
 
@@ -105,3 +105,39 @@ There are three types of optionality parentheses:
 An example rule for illustrating a case of vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
 
 `[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
+
+## Stage Labels
+
+Diasim supports the use of _stage labels_, which are a means of tagging some significant point within the relative chronology. There are two kinds of stages:
+
+- "Gold": Attested etyma corresponding to the stage are listed in the lexicon.
+
+- "Black": no etyma that correspond to the stage are listed in the lexicon.
+
+Stages represent intermediate points at which DiaSim can 'halt' as though it had reached the end of the cascade.
+
+### Gold Stages
+
+The purpose of a gold stage is to tell Diasim at what point a new column in your lexicon has been reached. By implementing gold stages, you can obtain metrics on the accuracy of your forward reconstruction at an intermediate stage, rather than being limited to an input column and an output column.
+
+Gold stages are marked with `~`. For example:
+
+```text
+~Middle French
+```
+
+### Behavior of Gold Stages when a Corresponding Lexicon Column does not Exist
+
+If a gold stage is placed in a cascade, but the lexicon being used does not have a column of attested etyma, then DiaSim will detect that the stage should be regarded as a black stage. (DiaSim handles this internally when it runs -- the stage in the cascade file will not be modified.)
+
+This behavior allows for the same cascade to be used with multiple lexica that have different numbers of columns; for example, the included French cascade DiaCLEF (which has several gold stages denoted) can be run with either FLLex or FLLAPS, even though FLLex has just an input and an output column of attested etyma while FLLAPS has intermediate stages.
+
+### Black Stages
+
+Black stages are simply points in the cascade to denote significant but unattested points. Diasim will not make any attempt to connect a black stage to any column in the lexicon for this reason.
+
+Black stages are marked with `=`. For example:
+
+```text
+=Common Romanian
+```
