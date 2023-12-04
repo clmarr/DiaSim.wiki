@@ -70,7 +70,7 @@ Exampleː `[-son] > [αvoi] / [-son,αvoi] __` Specifies that a sonorant followi
 
 Feature values are assigned to segments according to the user's symbol definitions file. The default symboldefs.csv contains definitions for most IPA symbols.
 
-For more information on representing segments, see the Symbols wiki page.
+For more information on representing segments, see the 'Representations' wiki page.
 
 ## Other Symbols
 
