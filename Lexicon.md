@@ -20,7 +20,7 @@ A lexicon can have any nonzero number of stages. An input stage is always requir
 
 Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See **Stage Labels** in the **Cascade** wiki page for details.
 
-The number of stages per etymon MUST be THE SAME throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` to tell DiaSim that the etyma was not present at the relevant stage(s).
+The number of stages per etymon MUST be THE SAME throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent to tell DiaSim to not include it for computation throughout those stages. 
 
 ## Example Etymon
 An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin "input" stage and a Modern French "output" stage) as well as a conventional comment:
