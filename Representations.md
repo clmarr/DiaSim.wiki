@@ -27,7 +27,7 @@ Now, if any rule in the cascade applies `-long`, it will also apply `-splng`, an
 
 # Symbols
 
-A symbol is a unit with some segmental linguistic relevance. By default, the set of symbols is set up to correspond with IPA symbols. For example, `m`, `aː`, and `t͡ʃ` are all default symbols. It is important to note that symbols are not synonymous with charactersǃ One symbol may consist of multiple unicode characters; for this reason it is necessary for each individual symbol to be separated from its neighbors with a space.
+A symbol is a unit with some segmental linguistic relevance. By default, the set of symbols is set up to correspond with IPA symbols. For example, `m`, `aː`, and `t͡ʃ` are all default symbols in DiaSim. It is important to note that 'symbol' is not synonymous with 'character'ǃ One symbol may consist of multiple unicode characters; for this reason **each individual symbol must be separated from its neighbors with a space!** Spaces are vital in the cascade and lexicon to show where one symbol ends and another begins. If characters are not separated by a space, they will be parsed by DiaSim as one symbol.
 
 ## Symbol Definitions File
 

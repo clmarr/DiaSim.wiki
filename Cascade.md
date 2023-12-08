@@ -6,6 +6,8 @@ Presently there are several publicly available cascades provided in this reposit
 
 Each line in a cascade is either a rule or a stage label. The bulk of the cascade will consist of rule lines, with the occasional stage label line to denote important points along the timeline. Stages in the cascade may be "gold" (having attested forms of this stage listed in the lexicon) or "black" (no forms of the stage are listed in the lexicon).
 
+Comments in a cascade file are initiated with `$` -- when DiaSim encounters a `$`, it stops reading data and moves to the next line.
+
 ## Rule Format
 
 ### Basic Rule Format
@@ -110,7 +112,7 @@ An example rule for illustrating a case of vowel harmony where vowels take on th
 
 Diasim supports the use of _stage labels_, which are a means of tagging some significant point within the relative chronology. There are two kinds of stages:
 
-- "Gold": Attested etyma corresponding to the stage are listed in the lexicon.
+- "Gold": Attested etyma corresponding to the stage are listed as a column in the lexicon.
 
 - "Black": no etyma that correspond to the stage are listed in the lexicon.
 

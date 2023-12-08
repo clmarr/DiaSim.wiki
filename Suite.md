@@ -1,6 +1,6 @@
 # Suite
 
-This file (as of summer 2023, in progress) covers how to use DiaSim to analyze inaccuracies in cascades. This means fixing the order and formulation of rules, and checking where errors lie in how they are realized upon etyma in the lexicon.
+This page (as of summer 2023, in progress) covers how to use DiaSim to analyze inaccuracies in cascades. This means fixing the order and formulation of rules, and checking where errors lie in how they are realized upon etyma in the lexicon.
 
 ## "Debugging" rule inaccuracies
 
@@ -69,7 +69,17 @@ For each listed phone-to-phone confusion, the percentage of errant words compris
 
 ### `5`: Running a context autopsy
 
-*A detailed explanation of this submenu is in progress. Thank you for your patience.*
+The context autopsy is a tool for analyzing contexts most correlated with error. Running an autopsy first requires a filter to be set (see **Setting a filter point** above).
+
+When you select this option, you will be given several options for calculating error correlation:
+
+- `phi`:
+
+- `f`:
+
+- `f<RATIO>`:
+
+- `comp`: A comparison of `phi`, `f`, `f3`, and `f0.2`. A grid is printed for each of these four correlation metrics.
 
 ### `6`: Reviewing / analyzing filtered results
 
@@ -85,4 +95,4 @@ In the filter analysis submenu, you canː
 
 ### `7`: Testing effects of a proposed cascade edit
 
-*A detailed explanation of this submenu is in progress. Thank you for your patience.*
+If you have an idea of what an edit in your cascade should be, you can test it with this tool. DiaSim can show you if the potential edit would lead to a more accurate forward reconstruction. (*This section will be expanded with more detail as the system is further developed.*)
