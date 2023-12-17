@@ -18,7 +18,7 @@ If your cascade has a mix of intermediate black stages and gold stages, you shou
 
 Each line (etymon) in a lexicon file consists of:
 
-* Comma-separated representations of the etyma for each stage (see **Stages** below). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional symbols. See the **Representations** page for more information.
+* Comma-separated representations of the etyma for each stage ([see **Stages below**](https://github.com/clmarr/DiaSim/wiki/Lexicon#stages)). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional symbols. [See the **Representations** page](https://github.com/clmarr/DiaSim/wiki/Representations) See the **Representations** page for more information.
 
 * An optional (but recommended) comment clause, initiated with `$` and lasting for the remainder of the line. Comments are ignored by DiaSim; it is conventional to use this space to indicate a human-readable title for the form, source attribution, and any relevant notes.
 
