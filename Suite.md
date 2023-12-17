@@ -13,16 +13,21 @@ Note that in DiaSim, the term "confusion" refers to a mismatch at the level of p
 DiaSim's suite menu looks like this:
 
 ```text
-What would you like to do? Please enter the appropriate number below:
-| 0 : Set evaluation point ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~# SUITE MENU #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|        What would you like to do? Please enter the appropriate number below:        |
+|                                 ----- Scoping -----                                 |
+| 0 : Set evaluation point                                                            |
 | 1 : Set pivot point (upon which actions are conditioned, incl. filtering [2])       |
 | 2 : Set filter sequence                                                             |
+|                                ----- View data -----                                |
 | 3 : Query                                                                           |
-| 4 : Confusion diagnosis at evaluation point                                         |
+| 4 : Review filtered results or analyze them (stats, errors) at eval point (submenu) |
+|                               ----- Diagnostics -----                               |
 | 5 : Run autopsy for (at evaluation point) (for subset lexicon if specified)         |
-| 6 : Review filtered results or analyze them (stats, errors) at eval point (submenu) |
+| 6 : Confusion diagnosis at evaluation point                                         |
 | 7 : Test full effects of a proposed change to the cascade                           |
-| 9 : End this analysis.______________________________________________________________|
+|-------------------------------------------------------------------------------------|
+|_9 : End this analysis.______________________________________________________________|
 ```
 
 The user may interact with this menu in the console by inputting the number corresponding to their desired action and pressing enter. Actions are detailed below.
@@ -61,11 +66,17 @@ In the query submenu, you can:
 
 - `6`: Print a list of all rules with ID number
 
-### `4`: Running a confusion diagnosis
+### `4`: Reviewing / analyzing filtered results
 
-The confusion diagnosis tool is used to show the most common 'confusions,' that is to say, which phones are most frequently confused for other phones, and the rates at which these confusions occur.
+In the filter analysis submenu, you canː
 
-For each listed phone-to-phone confusion, the percentage of errant words comprised by this confusion is printed, along with contextual predictors of the confusion, in terms of both features and phones.
+- `0`ː Print an accuracy report (see **README.metrics.md**) on filtered data
+
+- `1`ː Print etyma containing your chosen filter
+
+- `2`ː Print erroneously constructed etyma containing your chosen filter
+
+- `3`ː Print erroneously constructed etyma containing your chosen filter as they appeared at your chosen evaluation point (see **Setting an evaluation point** above)
 
 ### `5`: Running a context autopsy
 
@@ -81,17 +92,11 @@ When you select this option, you will be given several options for calculating e
 
 - `comp`: A comparison of `phi`, `f`, `f3`, and `f0.2`. A grid is printed for each of these four correlation metrics.
 
-### `6`: Reviewing / analyzing filtered results
+### `6`: Running a confusion diagnosis
 
-In the filter analysis submenu, you canː
+The confusion diagnosis tool is used to show the most common 'confusions,' that is to say, which phones are most frequently confused for other phones, and the rates at which these confusions occur.
 
-- `0`ː Print an accuracy report (see **README.metrics.md**) on filtered data
-
-- `1`ː Print etyma containing your chosen filter
-
-- `2`ː Print erroneously constructed etyma containing your chosen filter
-
-- `3`ː Print erroneously constructed etyma containing your chosen filter as they appeared at your chosen evaluation point (see **Setting an evaluation point** above)
+For each listed phone-to-phone confusion, the percentage of errant words comprised by this confusion is printed, along with contextual predictors of the confusion, in terms of both features and phones.
 
 ### `7`: Testing effects of a proposed cascade edit
 

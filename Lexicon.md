@@ -4,6 +4,16 @@ Presently there are two publicly available lexicon files provided in this reposi
 
 # Lexicon Format
 
+## Header
+
+At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how columns in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line containing a list of all gold (attested) stages being used. These gold stages will, by definition, each have their own column for each etymon below.
+
+Stages labelled in this header are, like etyma (see below), separated by commas. Because the input and output stages are implicit in the cascade's staging, the only names used for matching to the cascade are those of intermediate stages.
+
+When no header is detected, DiaSim will assume the stages, based on the presence of gold stages in the cascade (see **Stages** below). The first stage will be considered the input (which should not have a corresponding flag in the cascade) and the last stage will be considered the output. Stages that are present in the lexicon that cannot be connected with a gold-flagged stage in the cascade will TODO:: ASK CLAYTON - INTERMEDIATE STAGES PRESENT IN LEX BUT NOT CASC WITHOUT HEADER! Stages that are marked as gold in the cascade but are not included as columns in the lexicon will be regarded as black stages.
+
+If your cascade has a mix of intermediate black stages and gold stages, you should use a header to ensure proper stage metrics.
+
 ## Etyma
 
 Each line (etymon) in a lexicon file consists of:
