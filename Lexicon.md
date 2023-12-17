@@ -20,17 +20,17 @@ Each line (etymon) in a lexicon file consists of:
 
 * Comma-separated representations of the etyma for each stage ([see **Stages below**](https://github.com/clmarr/DiaSim/wiki/Lexicon#stages)). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional symbols. [See the **Representations** page](https://github.com/clmarr/DiaSim/wiki/Representations) for more information.
 
-* An optional (but recommended) comment clause, initiated with `$` and lasting for the remainder of the line. Comments are ignored by DiaSim; it is conventional to use this space to indicate a human-readable title for the form, source attribution, and any relevant notes.
+* An optional (but recommended) comment clause. This is initiated with `$`, and everything after `$`, if flagged, will be treated as part of the comment. Comments are ignored by DiaSim; it is conventional to use comments to indicate an identifier for the form (for example, its spelling in the source language or outcome), source attribution, and any other relevant notes, such as etymological disputes.
 
-Blank lines can also exist in a lexicon, which may be useful for organization of data. Lines consisting solely of a comment are also valid (since to DiaSim they are no different from a blank line).
+Blank lines can also exist in a lexicon, which may be useful for organization (e.g. separating all etyma beginning with a certain letter from others).  Lines consisting solely of a comment are also valid (since, for DiaSim, they are no different from a blank line).
 
 ## Stages
 
-A lexicon can have any nonzero number of stages. An input stage is always required, and an attested output stage (typically corresponding to the present-day forms of your etyma) should exist for DiaSim to compare forward-reconstructed results to. If the lexicon is only an input stage, all DiaSim can do is apply the sound changes from your cascade to it and output them, with no metrics.
+A lexicon can have any nonzero number of stages. An input stage is always required, and an attested output stage (typically corresponding to the present-day forms of your etyma) is necessary for evaluation of forward-reconstructed results (e.g. comparing predicted outcomes to actual outcomes). If the lexicon is only an input stage, all DiaSim can do is apply the sound changes from your cascade to it and output the forward reconstructed predictions, with no metrics.
 
 Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See **Stage Labels** in the **Cascade** wiki page for details.
 
-The number of stages per etymon MUST be THE SAME throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent to tell DiaSim to not include it for computation throughout those stages. 
+Each etymon in the file must have the same number of stages, that is to say the number columns must be the same throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent, to tell DiaSim to exclude it for computation throughout those stages. 
 
 ## Example Etymon
 An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin "input" stage and a Modern French "output" stage) as well as a conventional comment:
