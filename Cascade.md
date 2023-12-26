@@ -1,12 +1,19 @@
-In DiaSim, a **cascade** is an ordered list of sound changes. A cascade is one of two datasets required to run DiaSim, the other being a lexicon.
+In DiaSim, a **cascade** is an ordered list of sound changes. A cascade is one of the two critical input files required to run DiaSim, the other being the lexicon, which contains the words the rules extracted from the cascade will be operated upon. 
 
-Presently there are several publicly available cascades provided in this repository, all created for Latin-to-French diachronic analysis. The most advanced cascade is DiaCLEF; the other two, BaseCLEF and BaseCLEFstar, more closely parallel the sound changes recorded by Mildred Katharine Pope in her book _From Latin to Modern French_. Current and future work on the DiaSim project includes creation of new cascade files for languages other than French.
+Presently there are several publicly available cascades provided in this repository, all created for Latin-to-French diachronic analysis. The most advanced cascade is DiaCLEF; the other two, BaseCLEF and BaseCLEFstar, more closely parallel the sound changes recorded by Mildred Katharine Pope in her 1934 work _From Latin to Modern French_. Current and future work on the DiaSim project includes creation of new cascade files for languages other than French.
 
 # Cascade Format
 
-Each line in a cascade is either a rule or a stage label. The bulk of the cascade will consist of rule lines, with the occasional stage label line to denote important points along the timeline. Stages in the cascade may be "gold" (having attested forms of this stage listed in the lexicon) or "black" (no forms of the stage are listed in the lexicon).
-
+Each non-blank line in a cascade is either a rule or a stage label. The bulk of the cascade consists of rule lines, with the occasional stage label line to denote important points along the timeline. 
 Comments in a cascade file are initiated with `$` -- when DiaSim encounters a `$`, it stops reading data and moves to the next line.
+
+Stages in the cascade may be "gold" or "black" (no forms of the stage are listed in the lexicon). 
+Gold stages are those for which there are forms to compare to the outputs of forward reconstruction, typically forms attested in the particular historical period the stage indicates to compare to the stage.
+Gold stages are *flagged* by a '~' (i.e. this is the first character on the line). 
+Black stages, *flagged* by a '=', are those for which there are no words to compare to -- the stage is either just used as a waypoint, or it is used to insert words into the lexicon or mark them as having fallen into obsolescence. 
+Gold stages for which there is no *column* in the lexicon will be automatically converted into black stages. 
+
+The rest of this file will describe how rules are to be formulated. 
 
 ## Rule Format
 
