@@ -143,14 +143,15 @@ A column in the lexicon file can be without gold comparanda if it consists only 
 Thus, before the output column, it is at gold stages, and only at gold stages, where one has the gold comparanda with which to perform systematic comparisons between the results of implementing the cascade on the input, and observed "gold" forms. 
 By implementing gold stages, you can obtain metrics on the accuracy of your forward reconstruction at an intermediate stage, rather than being limited to an input column and an output column.
 
-### Behavior of Gold Stages when a Corresponding Lexicon Column does not Exist
 
-If a gold stage is placed in a cascade, but the lexicon being used does not have a column of attested etyma, then DiaSim will detect that the stage should be regarded as a black stage. (DiaSim handles this internally when it runs -- the stage in the cascade file will not be modified.)
+### Blackening of gold stages
 
-This behavior allows for the same cascade to be used with multiple lexica that have different numbers of columns; for example, the included French cascade DiaCLEF (which has several gold stages denoted) can be run with either FLLex or FLLAPS, even though FLLex has just an input and an output column of attested etyma while FLLAPS has intermediate stages.
+For [reasons described below stemming from correspondence-enforcement between lexicon and cascade](#Correspondence_of_stages_in_the_cascade_and_lexicon), a gold stage may be *blackened*: converted into a black stage.
+Blackening occurs during runtime, and does not modify the cascade file. 
+This behavior allows the same cascade to be used for lexica with different numbers of columns; for example, the included French cascade DiaCLEF (which has several gold stages denoted) can be run with either FLLex or FLLAPS, even though FLLex has just an input and an output column of attested etyma while FLLAPS has intermediate stages.
+
 
 ### Black Stages
-
 
 Black stages are *flagged* with `=`. For example:
 
@@ -161,7 +162,7 @@ Black stages are *flagged* with `=`. For example:
 Like gold stages, black stages simply points in the cascade to denote relevant moments in history, but black stages differ in that they are not used for systematic comparison between staged outputs and gold comparanda (as gold comparanda are not supplied for them). 
 Therefore, black stages typically do not correspond to columns in the lexicon file; the only case where they do is a column that does not supply any reflexes for lexemes that the cascade has been operating on (such columns exist only to mark insertions and/or obsolescences). 
 
-### A note on correspondence of stages in the cascade and lexicon
+### Correspondence of stages in the cascade and lexicon
 
 As noted above, gold stages flagged in the cascade must always correspond to a column in the lexicon, while black stages do not have to and usually don't (except in a particular edge case, described above). 
 It is important to avoid errors in pairing stages flagged in the cascades with columns in the lexicon. 
@@ -169,7 +170,8 @@ One way to do this is by [using a header in the lexicon](https://github.com/clma
 
 If a header is used, make sure the names of intermediate stages match your intended gold stages as flagged in the cascade. 
 If there is a conflict between the two files on whether a stage is gold or black, black always wins. 
-If a header is used, cascade-flagged gold stages with a name not found in any column of the header will be *blackened* (converted into black stages automatically). 
+The behavior of DiaSim in terms of stage handling between the cascade and lexicon is as follows. 
+If a header is used, cascade-flagged gold stages with a name not found in any column of the header will be *blackened*. 
 Likewise, if the column where a cascade-flagged gold stage's name is found in has no *gold comparanda* (forms supplied in a row after the input was provided; see above), then the stage will also be blackened. 
 Furthermore, if a stage is flagged like a black stage (with '=') in the cascade, it will remain a black stage, even if gold comparanda are found in its lexicon column.
 
