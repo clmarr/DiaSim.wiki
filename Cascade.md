@@ -12,9 +12,9 @@ Gold stages, flagged with '~', are those with forms to compare to the outputs of
 For more on stage flagging, see [its respective section at the bottom](#stage_labels).
 The rest of this file until that point will describe how rules are to be formulated. 
 
-## Rule Format
+# Rule Format
 
-### Basic Rule Format
+## Basic Rule Format
 
 Rules are of the type `A > B` or `A > B / C __ D`, where:
 
@@ -112,7 +112,7 @@ An example rule for illustrating a case of vowel harmony where vowels take on th
 
 `[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
 
-## Stage labels 
+# Stage labels 
 
 DiaSim supports the use of intermediate *stages* between the input and output.
 These are a means of indicating some significant point within the relative chronology. 
@@ -126,7 +126,7 @@ Stages represent intermediate points at which DiaSim can 'halt' as though it had
 Their placement within the cascade file corresponds to their placement relative to the *rules* in the cascade file: if a stage A is placed between rule 29 and 30, rules 1 through 29 will have been operated on the input to generate stage A's *staged outputs*, but no rule after 29 will have been reached yet. 
 A stage is intended to represent a moment in history, and may (if it is gold, *must*)  correspond to a *column* in the Lexicon file.
 
-### Gold Stages
+## Gold Stages
 
 Gold stages are *flagged* with a `~` (i.e. this is the first character on the line). 
 For example:
@@ -151,7 +151,7 @@ Blackening occurs during runtime, and does not modify the cascade file.
 This behavior allows the same cascade to be used for lexica with different numbers of columns; for example, the included French cascade DiaCLEF (which has several gold stages denoted) can be run with either FLLex or FLLAPS, even though FLLex has just an input and an output column of attested etyma while FLLAPS has intermediate stages.
 
 
-### Black Stages
+## Black Stages
 
 Black stages are *flagged* with `=`. For example:
 
@@ -162,11 +162,14 @@ Black stages are *flagged* with `=`. For example:
 Like gold stages, black stages simply points in the cascade to denote relevant moments in history, but black stages differ in that they are not used for systematic comparison between staged outputs and gold comparanda (as gold comparanda are not supplied for them). 
 Therefore, black stages typically do not correspond to columns in the lexicon file; the only case where they do is a column that does not supply any reflexes for lexemes that the cascade has been operating on (such columns exist only to mark insertions and/or obsolescences). 
 
-### Correspondence of stages in the cascade and lexicon
+## Correspondence of stages in the cascade and lexicon
 
 As noted above, gold stages flagged in the cascade must always correspond to a column in the lexicon, while black stages do not have to and usually don't (except in a particular edge case, described above). 
 It is important to avoid errors in pairing stages flagged in the cascades with columns in the lexicon. 
-One way to do this is by [using a header in the lexicon](https://github.com/clmarr/DiaSim/wiki/Lexicon#Header).
+One way to do this is by [using a header in the lexicon](https://github.com/clmarr/DiaSim/wiki/Lexicon#Header), but this is optional.
+Both scenarios, with-header and without, are described below, respectively. 
+
+### Stage correspondence with a lexicon header
 
 If a header is used, make sure the names of intermediate stages match your intended gold stages as flagged in the cascade. 
 If there is a conflict between the two files on whether a stage is gold or black, black always wins. 
@@ -180,6 +183,7 @@ If there is one column left after all gold stages flagged in the cascade have al
 Please avoid having any non-output column with a name that is not a flagged stage (black or gold) in the cascade, as this will cause errors. 
 For this same reason, it is advisable to make sure the names of columns and the flagged stages they are intended to correspond match. 
 
+### Stage correspondence without a lexicon header
 If the lexicon file does *not* have a header, then the association of *gold* stages to columns will proceed automatically. 
 In this scenario, DiaSim will *not* attempt to assign any *black* stages to columns. 
 Gold stages will be assigned to columns after the input in the order they occur.
