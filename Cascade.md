@@ -1,4 +1,4 @@
-In DiaSim, a **cascade** is an ordered list of sound changes. A cascade is one of the two critical input files required to run DiaSim, the other being the lexicon, which contains the words the rules extracted from the cascade will be operated upon. 
+In DiaSim, a **cascade** is an ordered list of sound changes. A cascade is one of the two critical input files required to run DiaSim, the other being the lexicon, which contains the words the rules extracted from the cascade will be operated upon. The file containing a cascade should be treated as a text file, whether it explicitly has '.txt' or not. 
 
 Presently there are several publicly available cascades provided in this repository, all created for Latin-to-French diachronic analysis. The most advanced cascade is DiaCLEF; the other two, BaseCLEF and BaseCLEFstar, more closely parallel the sound changes recorded by Mildred Katharine Pope in her 1934 work _From Latin to Modern French_. Current and future work on the DiaSim project includes creation of new cascade files for languages other than French.
 
@@ -8,12 +8,9 @@ Each non-blank line in a cascade is either a rule or a stage label. The bulk of 
 Comments in a cascade file are initiated with `$` -- when DiaSim encounters a `$`, it stops reading data and moves to the next line.
 
 Stages in the cascade may be "gold" or "black" (no forms of the stage are listed in the lexicon). 
-Gold stages are those for which there are forms to compare to the outputs of forward reconstruction, typically forms attested in the particular historical period the stage indicates to compare to the stage.
-Gold stages are *flagged* by a '~' (i.e. this is the first character on the line). 
-Black stages, *flagged* by a '=', are those for which there are no words to compare to -- the stage is either just used as a waypoint, or it is used to insert words into the lexicon or mark them as having fallen into obsolescence. 
-Gold stages for which there is no *column* in the lexicon will be automatically converted into black stages. 
-
-The rest of this file will describe how rules are to be formulated. 
+Gold stages, flagged with '~', are those with forms to compare to the outputs of reconstruction; black stages, flagged with '=', are non-gold stages. 
+For more on stage flagging, see [its respective section at the bottom](#Stage_labels).
+The rest of this file until that point will describe how rules are to be formulated. 
 
 ## Rule Format
 
@@ -115,25 +112,35 @@ An example rule for illustrating a case of vowel harmony where vowels take on th
 
 `[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
 
-## Stage Labels
+## Stage labels 
 
-Diasim supports the use of _stage labels_, which are a means of tagging some significant point within the relative chronology. There are two kinds of stages:
+DiaSim supports the use of intermediate *stages* between the input and output.
+These are a means of indicating some significant point within the relative chronology. 
+There are two kinds of stages:
 
 - "Gold": Attested etyma corresponding to the stage are listed as a column in the lexicon.
 
 - "Black": no etyma that correspond to the stage are listed in the lexicon.
 
 Stages represent intermediate points at which DiaSim can 'halt' as though it had reached the end of the cascade.
+Their placement within the cascade file corresponds to their placement relative to the *rules* in the cascade file: if a stage A is placed between rule 29 and 30, rules 1 through 29 will have been operated on the input to generate stage A's *staged outputs*, but no rule after 29 will have been reached yet. 
+A stage is intended to represent a moment in history, and may (if it is gold, *must*)  correspond to a *column* in the Lexicon file.
 
 ### Gold Stages
 
-The purpose of a gold stage is to tell Diasim at what point a new column in your lexicon has been reached. By implementing gold stages, you can obtain metrics on the accuracy of your forward reconstruction at an intermediate stage, rather than being limited to an input column and an output column.
-
-Gold stages are marked with `~`. For example:
+Gold stages are *flagged* with a `~` (i.e. this is the first character on the line). 
+For example:
 
 ```text
 ~Middle French
 ```
+
+The flagging of a gold stage tells DiaSim that [a new *column* in your lexicon](https://github.com/clmarr/DiaSim/wiki/Lexicon#Stages) has been reached. 
+More precisely, this is a stage with a column in the lexicon file that has **gold comparanda**, which are sourced forms that can be compared to the **staged outputs** (forms generated through forward reconstruction by operating the cascade upon the inputs up to that point). 
+Typically these are forms attested in the particular historical period the stage indicates (e.g. Old French forms attested in *Roland*, *Érec et Énide*, *Le Roman de la Rose*, etc.). 
+A column in the lexicon file can be without gold comparanda if it consists only of lexemes being inserted (form supplied for a row where there was previously no input given) at that time and/or lexemes *obsolescing* (falling out of use, '...' used to usurp the result of an input given in previous rows); put another way, it is a column for which no row with a previously supplied form has a subsequent form provided. 
+Thus, before the output column, it is at gold stages, and only at gold stages, where one has the gold comparanda with which to perform systematic comparisons between the results of implementing the cascade on the input, and observed "gold" forms. 
+By implementing gold stages, you can obtain metrics on the accuracy of your forward reconstruction at an intermediate stage, rather than being limited to an input column and an output column.
 
 ### Behavior of Gold Stages when a Corresponding Lexicon Column does not Exist
 
@@ -143,10 +150,15 @@ This behavior allows for the same cascade to be used with multiple lexica that h
 
 ### Black Stages
 
-Black stages are simply points in the cascade to denote significant but unattested points. Diasim will not make any attempt to connect a black stage to any column in the lexicon for this reason.
 
-Black stages are marked with `=`. For example:
+Black stages are *flagged* with `=`. For example:
 
 ```text
 =Common Romanian
 ```
+
+Like gold stages, black stages simply points in the cascade to denote relevant moments in history, but black stages differ in that they are not used for systematic comparison between staged outputs and gold comparanda (as gold comparanda are not supplied for them). 
+Therefore, black stages typically do not correspond to columns in the lexicon file; the only case where they do is a column that does not supply any reflexes for lexemes that the cascade has been operating on (such columns exist only to mark insertions and/or obsolescences). 
+
+If the lexicon file has a header, gold stages for which there is no *column* with the same name in the lexicon's header will be automatically converted into black stages. 
+If it does not, you must ensure that the number of gold stages matches the number of *gold columns* (columns with gold comparanda) after the input (and before the final gold output column, if supplied), or else errors may occur. 
