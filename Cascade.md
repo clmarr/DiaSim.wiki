@@ -1,6 +1,6 @@
 In DiaSim, a **cascade** is an ordered list of sound changes. A cascade is one of the two critical input files required to run DiaSim, the other being the lexicon, which contains the words the rules extracted from the cascade will be operated upon. The file containing a cascade should be treated as a text file, whether it explicitly has '.txt' or not. 
 
-Presently there are several publicly available cascades provided in this repository, all created for Latin-to-French diachronic analysis. The most advanced cascade is DiaCLEF; the other two, BaseCLEF and BaseCLEFstar, more closely parallel the sound changes recorded by Mildred Katharine Pope in her 1934 work _From Latin to Modern French_. Current and future work on the DiaSim project includes creation of new cascade files for languages other than French.
+Presently there are several publicly available cascades provided in this repository, all created for Latin-to-French diachronic analysis. The most advanced cascade is DiaCLEF; the other two, BaseCLEF and BaseCLEFstar, more closely parallel the sound changes recorded by Mildred Katharine Pope in her 1934 work _From Latin to Modern French_. Current and future work with DiaSim includes creation of new cascade files for languages other than French, including Spanish, Albanian, Romanian, and Catalan. 
 
 # Cascade Format
 
