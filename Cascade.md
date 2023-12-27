@@ -138,6 +138,7 @@ For example:
 The flagging of a gold stage tells DiaSim that [a new *column* in your lexicon](https://github.com/clmarr/DiaSim/wiki/Lexicon#Stages) has been reached. 
 More precisely, this is a stage with a column in the lexicon file that has **gold comparanda**, which are sourced forms that can be compared to the **staged outputs** (forms generated through forward reconstruction by operating the cascade upon the inputs up to that point). 
 Typically these are forms attested in the particular historical period the stage indicates (e.g. Old French forms attested in *Roland*, *Érec et Énide*, *Le Roman de la Rose*, etc.). 
+
 A column in the lexicon file can be without gold comparanda if it consists only of lexemes being inserted (form supplied for a row where there was previously no input given) at that time and/or lexemes *obsolescing* (falling out of use, '...' used to usurp the result of an input given in previous rows); put another way, it is a column for which no row with a previously supplied form has a subsequent form provided. 
 Thus, before the output column, it is at gold stages, and only at gold stages, where one has the gold comparanda with which to perform systematic comparisons between the results of implementing the cascade on the input, and observed "gold" forms. 
 By implementing gold stages, you can obtain metrics on the accuracy of your forward reconstruction at an intermediate stage, rather than being limited to an input column and an output column.
