@@ -6,7 +6,7 @@ Presently there are two publicly available lexicon files provided in this reposi
 
 ## Header
 
-At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how **columns** in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line containing a list of all gold (attested) stages being used. These gold stages will, by definition, each have their own column for each etymon below.
+At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how *columns* in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line containing a list of all gold (attested) stages being used. These gold stages will, by definition, each have their own column for each etymon below.
 
 Stages labelled in this header are, like etyma (see below), separated by commas. Because the input and output stages are implicit in the cascade's staging, the only names used for matching to the cascade are those of intermediate stages.
 
