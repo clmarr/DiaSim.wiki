@@ -9,7 +9,7 @@ Comments in a cascade file are initiated with `$` -- when DiaSim encounters a `$
 
 Stages in the cascade may be "gold" or "black" (no forms of the stage are listed in the lexicon). 
 Gold stages, flagged with '~', are those with forms to compare to the outputs of reconstruction; black stages, flagged with '=', are non-gold stages. 
-For more on stage flagging, see [its respective section at the bottom](#Stage_labels).
+For more on stage flagging, see [its respective section at the bottom](#stage_labels).
 The rest of this file until that point will describe how rules are to be formulated. 
 
 ## Rule Format
