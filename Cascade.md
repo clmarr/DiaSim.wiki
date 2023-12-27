@@ -201,3 +201,26 @@ Gold stages will be assigned to columns after the input in the order they occur.
 If there is just one column remaining, it will be treated as a gold output column.
 If there are two or more columns remaining after all flagged gold stages in the cascade are exhausted, an error will occur; likewise, if columns are exhausted before gold stages are, an error will occur. 
 In either case, it is important to ensure stagewise correspondence between the cascade and the lexicon. 
+
+
+# Works cited
+
+Anttila 1972 = Anttila, R. 1972. "An introduction to historical and comparative linguistics". New York: MacMillan. 
+
+Downing 2007 = Downing, L. 2007. "Explaining the role of the morphological continuum in Bantu spirantization". *Africana Linguistica* 13: 53-78. 
+
+Enger 2013 = Enger, H-O. 2013 "Inflectional change, 'sound laws' and the autonomy of morphology: the case of Scandinavian case and gender reduction". *Diachronica* 30(1): 1-26. 
+
+Hamann 2014 = Hamann, S. 2014. "Phonological changes". In Bowern, C. and Evans, B. (eds.), *The Routledge Handbook of Historical Linguistics*. 
+
+Hill 2014 = Hill, N. W. 2014. "Grammatically conditioned sound change". *Language and Linguistics Compass* 8(6): 211-229.
+
+Hock 1976 = Hock, H. H. 1976. Review of An introduction to historical and comparative linguiistics by Raimo Anttila. *Language* 52(1): 202-220. 
+
+Hyman & Moxley 1996 = Hyman, L. and Moxley, J. 1996. "The morpheme in phonological change: velar palatalization in Bantu." *Diachronica* 13(2): 259-82.  
+
+Janda & Joseph 2003 = Janda, R. & Joseph, B. D. 2003. "Reconsidering the Canons of Sound CHange: Towards a 'Big Bang' Theory". In Blake, B. and Burridge, K. (eds), *Selected Papers from the 15th International Conference on Historical Linguistics, Melbourne, 13--17 August 2001*. Amsterdam: John Benjamins Co. Pp205-219. 
+
+Kiparsky 1973 = Kiparsky, P. "Abstractness, opacity and global rules. Three dimensions of linguistic theory". Ed. by Fujimura, O. Tokyo: TEC. 57-86. 
+
+Uffmann 2010 = Uffmann, C. 2010. "The non-trivialness of segmental representations". Paper presented at *Old World Conference on Phonology (OCP) 7*, Nice. 
