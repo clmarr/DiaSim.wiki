@@ -5,7 +5,9 @@ Presently there are several publicly available cascades provided in this reposit
 # Cascade Format
 
 Each non-blank line in a cascade is either a rule or a stage label. The bulk of the cascade consists of rule lines, with the occasional stage label line to denote important points along the timeline. 
-Comments in a cascade file are initiated with `$` -- when DiaSim encounters a `$`, it stops reading data and moves to the next line.
+
+[Comments](#commenting) in a cascade file are initiated with `$` -- when DiaSim encounters a `$`, it stops reading data and moves to the next line.
+A line with no material before `$` is treated as a blank line. 
 
 Stages in the cascade may be "gold" or "black" (no forms of the stage are listed in the lexicon). 
 Gold stages, flagged with '~', are those with forms to compare to the outputs of reconstruction; black stages, flagged with '=', are non-gold stages. 
@@ -42,7 +44,7 @@ If instead the h-deletion occurred everywhere except word-initially, the rule wo
 
 `h > ∅ / @ __`
 
-Now, the context is specified. using `@` (DiaSim's "amorphous segmental" - see below ), we've said that the change only happens when a sound is present in the word before the `h`.
+Now, the context is specified. using `@` (DiaSim's "[amorphous segmental](#amorphous_segmental)), we've said that the change only happens when a sound is present in the word before the `h`.
 
 ### Example 3
 
@@ -88,7 +90,7 @@ The null symbol is used to represent insertion or deletion in a sound change. In
 
 The word boundary symbol marks a word boundary. A word boundary occurring in the prior context is a word-initial boundary, while a word boundary occuring in the posterior context is a word-final boundary. For example, a context specified as `/ # __` means the rule will apply only word-initially.
 
-### Amorphous Segmental `@`
+### Amorphous Segmental
 
 The amorphous segmental represents any sound. It can be used to represent changes that do NOT occur in phones that border a word boundary. For example, a context specified as `/ @ __` means the rule will apply anywhere that is NOT word initial.
 
@@ -111,6 +113,13 @@ There are three types of optionality parentheses:
 An example rule for illustrating a case of vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
 
 `[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
+
+# Commenting 
+
+One flags a comment by using the dollar sign "$", just like in the lexicon file. After seeing this flag, the system erases from its memory the character and everything on the same line to the right of it. Hence a line that starts with the comment flag "$" will be considered blank by DiaSim.
+
+Conventionally, a comment that is so long it runs off the screen should be broken up into multiple lines, to be legible. 
+Also conventionally, comment blocks, separated from each other by blank lines, should be used to group comments, just as paragraphs are used in prose. 
 
 # Stage labels 
 
