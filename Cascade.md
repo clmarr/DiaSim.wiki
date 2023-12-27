@@ -146,7 +146,7 @@ By implementing gold stages, you can obtain metrics on the accuracy of your forw
 
 ### Blackening of gold stages
 
-For [reasons described below stemming from correspondence-enforcement between lexicon and cascade](#Correspondence_of_stages_in_the_cascade_and_lexicon), a gold stage may be *blackened*: converted into a black stage.
+For [reasons described below stemming from correspondence-enforcement between lexicon and cascade](#correspondence_of_stages_in_the_cascade_and_lexicon), a gold stage may be *blackened*: converted into a black stage.
 Blackening occurs during runtime, and does not modify the cascade file. 
 This behavior allows the same cascade to be used for lexica with different numbers of columns; for example, the included French cascade DiaCLEF (which has several gold stages denoted) can be run with either FLLex or FLLAPS, even though FLLex has just an input and an output column of attested etyma while FLLAPS has intermediate stages.
 
