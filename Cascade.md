@@ -11,7 +11,7 @@ A line with no material before `$` is treated as a blank line.
 
 Stages in the cascade may be "gold" or "black" (no forms of the stage are listed in the lexicon). 
 Gold stages, flagged with '~', are those with forms to compare to the outputs of reconstruction; black stages, flagged with '=', are non-gold stages. 
-For more on stage flagging, see [its respective section at the bottom](#stage_labels).
+For more on stage flagging, see [its respective section at the bottom](#stage_flagging).
 The rest of this file until that point will describe how rules are to be formulated. 
 
 # Rule Format
@@ -123,7 +123,7 @@ One flags a comment by using the dollar sign "$", just like in the lexicon file.
 Conventionally, a comment that is so long it runs off the screen should be broken up into multiple lines, to be legible. 
 Also conventionally, comment blocks, separated from each other by blank lines, should be used to group comments, just as paragraphs are used in prose. 
 
-# Stage labels 
+# Stage flagging
 
 DiaSim supports the use of intermediate *stages* between the input and output.
 These are a means of indicating some significant point within the relative chronology. 
