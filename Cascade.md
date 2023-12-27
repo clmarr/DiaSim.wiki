@@ -160,5 +160,26 @@ Black stages are *flagged* with `=`. For example:
 Like gold stages, black stages simply points in the cascade to denote relevant moments in history, but black stages differ in that they are not used for systematic comparison between staged outputs and gold comparanda (as gold comparanda are not supplied for them). 
 Therefore, black stages typically do not correspond to columns in the lexicon file; the only case where they do is a column that does not supply any reflexes for lexemes that the cascade has been operating on (such columns exist only to mark insertions and/or obsolescences). 
 
-If the lexicon file has a header, gold stages for which there is no *column* with the same name in the lexicon's header will be automatically converted into black stages. 
-If it does not, you must ensure that the number of gold stages matches the number of *gold columns* (columns with gold comparanda) after the input (and before the final gold output column, if supplied), or else errors may occur. 
+### A note on correspondence of stages in the cascade and lexicon
+
+As noted above, gold stages flagged in the cascade must always correspond to a column in the lexicon, while black stages do not have to and usually don't (except in a particular edge case, described above). 
+It is important to avoid errors in pairing stages flagged in the cascades with columns in the lexicon. 
+One way to do this is by [using a header in the lexicon](https://github.com/clmarr/DiaSim/wiki/Lexicon#Header).
+
+If a header is used, make sure the names of intermediate stages match your intended gold stages as flagged in the cascade. 
+If there is a conflict between the two files on whether a stage is gold or black, black always wins. 
+If a header is used, cascade-flagged gold stages with a name not found in any column of the header will be *blackened* (converted into black stages automatically). 
+Likewise, if the column where a cascade-flagged gold stage's name is found in has no *gold comparanda* (forms supplied in a row after the input was provided; see above), then the stage will also be blackened. 
+Furthermore, if a stage is flagged like a black stage (with '=') in the cascade, it will remain a black stage, even if gold comparanda are found in its lexicon column.
+
+A column named in the header as (case-insensitively) 'out', 'output', 'res' or 'result', or with its first six characters (again case-insensitively) being 'modern', will automatically be treated by DiaSim not as a gold stage, but rather as the gold output column. 
+If there is one column left after all gold stages flagged in the cascade have already been paired with earlier columns, this final column is assumed assumed to be the gold output column. 
+Please avoid having any non-output column with a name that is not a flagged stage (black or gold) in the cascade, as this will cause errors. 
+For this same reason, it is advisable to make sure the names of columns and the flagged stages they are intended to correspond match. 
+
+If the lexicon file does *not* have a header, then the association of *gold* stages to columns will proceed automatically. 
+In this scenario, DiaSim will *not* attempt to assign any *black* stages to columns. 
+Gold stages will be assigned to columns after the input in the order they occur.
+If there is just one column remaining, it will be treated as a gold output column.
+If there are two or more columns remaining after all flagged gold stages in the cascade are exhausted, an error will occur; likewise, if columns are exhausted before gold stages are, an error will occur. 
+In either case, it is important to ensure stagewise correspondence between the cascade and the lexicon. 
