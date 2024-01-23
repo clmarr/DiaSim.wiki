@@ -76,6 +76,8 @@ Exampleː `[-son] > [αvoi] / [-son,αvoi] __` Specifies that a sonorant followi
 
 Note that although the *convention* for alpha symbols is to use Greek letters, any symbol other than '+', '-', or '0' before a feature in a feature matrix will be treated as an alpha symbol. 
 
+Negative alpha values are not yet supported, but when they are, they will be indicated by use of a '!' followed by the alpha symbol that is being negated. 
+
 ### Tying Features to Symbols
 
 Feature values are assigned to segments according to the user's symbol definitions file. The default symboldefs.csv contains definitions for most IPA symbols.
