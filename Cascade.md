@@ -30,7 +30,9 @@ Rules are of the type `A > B` or `A > B / C __ D`, where:
 
 Spaces must be present between each of these elements.
 
-### Example 1
+There are some facts to keep in mind if multiple segments are in either the input or the output. If there are the same number of segments on either side, each will be mapped to the segment at the corresponding place. If only phones are used for segments in the input and output, then the input sequence will be replaced with the output sequence, as seen in [the lateral-yod coalescence rule below](#lateral-yod-coalescence-rule).
+
+### H deletion example 1
 
 As an example, say the language you are working with underwent a sound change where /h/ was deleted in all contexts. Your rule would look like this:
 
@@ -38,21 +40,27 @@ As an example, say the language you are working with underwent a sound change wh
 
 For this example, nothing past A > B is needed because there is no specific context; `h` always becomes `∅`.
 
-### Example 2
+### H deletion example 2
 
 If instead the h-deletion occurred everywhere except word-initially, the rule would look like this:
 
 `h > ∅ / @ __`
 
-Now, the context is specified. using `@` (DiaSim's "[amorphous segmental](#amorphous_segmental)"), we've said that the change only happens when a sound is present in the word before the `h`.
+Now, the context is specified, using `@` (DiaSim's "[amorphous segmental](#amorphous_segmental)"), we've said that the change only happens when a sound is present in the word before the `h`.
 
-### Example 3
+### H deletion example 3
 
 What if `h` is dropped between vocoids (vowels or glides)? The rule to represent this would look something like:
 
 `h > ∅ / [-cons] __ [-cons]`
 
-Again, the context is specified. This time, we have both a prior and a posterior context, and they are specified by features rather than individual phones.
+Again, the context is specified. This time, we have both a prior and a posterior context, and they are [specified by features[(#feature-specification) rather than individual phones. 
+
+### Lateral yod coalescence rule
+
+This rule exemplifies how to notate a coalescence rule, such as that of /l/ and /j/ into /ʎ/ below. Note that without the use of feature matrices to refer to segments, the input is always replaced with the output. 
+
+`l j > ʎ`
 
 ## Feature Specification
 
@@ -95,7 +103,7 @@ For more information on representing segments, see the 'Representations' wiki pa
 
 ### Null Symbol `∅`
 
-The null symbol is used to represent insertion or deletion in a sound change. In a deletion rule, a sound becomes `∅`, as seen in the h-deletion rule in [Example 1 above and the following two examples](#example-1). 
+The null symbol is used to represent insertion or deletion in a sound change. In a deletion rule, a sound becomes `∅`, as seen in the h-deletion rule in [Example 1 above and the following two examples](#h-deletion-example-1). 
 
 In an insertion rule, `∅` becomes is replaced with a sound, as seen in the hypothetical anaptyxis rule below, inserting schwa to break up any consonant cluster: 
 
@@ -109,7 +117,7 @@ The word boundary symbol marks a word boundary. A word boundary occurring in the
 
 ### Amorphous Segmental
 
-The amorphous segmental represents any sound. It can be used to represent changes that do NOT occur in phones that border a word boundary. For example, a context specified as `/ @ __` means the rule will apply anywhere that is NOT word initial.
+The amorphous segmental represents any sound. It can be used to represent changes that do NOT occur in phones that border a word boundary. For example, a context specified as `/ @ __` means the rule will apply anywhere that is NOT word initial, [as seen in the second h-deletion example above](#h-deletion-example-2).
 
 ### Specifying Disjunctions with `{`...`;`...`}`
 
