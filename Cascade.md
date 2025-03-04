@@ -92,7 +92,7 @@ This rule shows how to use null symbols for metathesis rules. It is a cluster re
 
 `∅ [+syl] r > r [+syl] ∅ / {#;[+syl]} [+cons] __ [+cons]`
 
-## Feature Specification
+# Feature Specification
 
 The format of feature specification is as follows:
 
@@ -123,13 +123,13 @@ The following example illustrates how rules would be used to denote a case of pr
 
 `[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
 
-### Tying Features to Symbols
+## Tying Features to Symbols
 
 Feature values are assigned to segments according to the user's symbol definitions file. The default symbolDefs.csv contains definitions for most IPA symbols. Diacritics definitions, by default supplied by the file 'currentSymbolDiacriticDefs.txt' may be used during runtime to define symbols for unseen feature vectors that result from sound changes, or to determine the feature vector of undefined symbols by applying the feature specifications of (a) diacritic(s) to the predefined symbol that is present once they are removed. 
 
 For more information on representing segments, see the 'Representations' wiki page.
 
-## Other Symbols
+## Non-phone Symbols
 
 ### Null Symbol `∅`
 
