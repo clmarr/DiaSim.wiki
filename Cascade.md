@@ -123,7 +123,7 @@ There are three types of optionality parentheses:
 
 - `(`...`)`: Something occurs 0 or 1 times.
 
-- `(`...`)*`: Something occurs 0 or more times. This can be used for rules that "see through" certain types of segments or sequences between the mutating segments and the triggers, as seen for example in the [vowel harmony rule showing alpha feature usage above](#Progressive_vowel_harmony example).
+- `(`...`)*`: Something occurs 0 or more times. This can be used for rules that "see through" certain types of segments or sequences between the mutating segments and the triggers, as seen for example in the [vowel harmony rule showing alpha feature usage above](#Progressive_vowel_harmony_example).
 
 - `(`...`)+`: Something occurs 1 or more times.
 
