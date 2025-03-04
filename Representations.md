@@ -39,6 +39,26 @@ The symbol definitions file is easily customized. The format is as follows:
 
 - Topmost row: The header containing the names of features to which each column will be attributed. The very first entry must be `SYMB`; this is not a feature, but rather a placeholder, since the first column holds symbols rather than feature specifications. The default header looks like this: `SYMB,syl,son,cons,cont,delrel,lat,nas,strid,voi,sg,cg,ant,cor,distr,lab,hi,lo,back,front,round,tense,rtr,long,splng,stres,prim`.
 
-- Additional rows: Each row after the header is the definition for a symbol. The first entry is the actual symbol which is to be tied to the feature specifications; the entries after it are specifications of `+`, `-`, or `0` for each feature. For example: `ʃ,-,-,+,+,0,-,-,+,-,-,-,-,+,+,-,-,-,-,+,-,0,-,-,-,0,0`. In tandem with the sampe header above, this tells DiaSim that the symbol `ʃ` has the features `-syl`, `-son`, `+cons`... etc.
+- Additional rows: Each row after the header is the definition for a symbol. The first entry is the actual symbol which is to be tied to the feature specifications; the entries after it are specifications of `+`, `-`, or `0` for each feature. For example: `ʃ,-,-,+,+,0,-,-,+,-,-,-,-,+,+,-,-,-,-,+,-,0,-,-,-,0,0`. In tandem with the sample header above, this tells DiaSim that the symbol `ʃ` has the features `-syl`, `-son`, `+cons`... etc.
 
 ## Diacritics
+
+Diacritics are an optional feature that can be used by including the flag '-diacrit' (without quotes) in your call of DiaSim. By default, if just '-diacrit' is deployed, the diacritics used will be those defined in the file 'currentSymbolDiacriticDefs.txt'. If you would like to use a different set of diacritics, place the file location after '-diacrit' in your call of DiaSim. 
+
+Each line of the diacritic file defines a diacritic as a feature matrix, and is to be written as follows: 
+
+```text
+ ʰ = +sg $aspirated
+ ʷ = +lab,+hi,+back,+round $labiovelarized
+```
+
+To the left of the ' = ' ('=' surrounded by spaces) is the diacritic being defined. To the right are features it indicates. This could be just a single feature (as seen in the first line), or it could be multiple features (as seen in the second). When defining new symbols during runtime, DiaSim will prefer to add as few diacritics as possible, thus preferring one that covers more feature specifications if necessary -- but not if any of these specifications mismatch the "target" feature vector, i.e. the feature vector being defined (see below). 
+
+Why use diacritics? Diacritics are used to "define", or pair, new symbols to unseen feature combinations -- the "target (feature) vector" -- during runtime as necessary, by combining existing symbols ("base symbols") with diacritics as defined in the diacritics file. 
+
+The material in the sections Symbols and Symbol Definitions above describes how phone symbols are defined by being linked to a sequence of features (feature vector) before runtime. However, if a sound change has an output defined by features -- i.e. using a feature matrix -- it will transform any valid input in a valid context by making the specified feature changes, regardless of if the resulting feature vector is already linked to a phone symbol. If no symbol exists for this feature vector, how will it be displayed? Without using diacritics, the result will be an 'undefined' feature vector whose display symbol (for word outcomes) is '?'.
+
+When diacritics are used, when an undefined feature vector comes into being, DiaSim will attempt to define this target vector as a combination of one or more diacritics added onto a "base symbol" that has already been defined. The diacritics added represent the differences between the base symbol's feature vector and the vector that is being defined, the diacritics themself being defined in the diacritic file. It is possible that even with diacritics specified, the feature vector will not be definable. In this case, a "?" paired with a number (i.e. the first is "?0") will be assigned as the symbol for this feature vector.
+
+Diacritics also work the other way: if a symbol is used in a lexicon file or the cascade file that is not defined in the symbol definitions file, then during the comprehension of that lexicon or cascade file, it will be mapped to a feature vector by applying the feature matrix applied by the diacritic to the base symbol that remains once it is removed. This same process can work if multiple diacritics are applied to the predefined base symbol, with no combinations already defined -- the feature vectors from each are applied. 
+
