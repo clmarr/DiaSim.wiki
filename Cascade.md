@@ -72,7 +72,9 @@ The format of feature specification is as follows:
 
 As is conventional, lowercase Greek letters can be used in DiaSim as a sort of 'variable' for a feature's value.
 
-Exampleː `[-son] > [αvoi] / [-son,αvoi] __` Specifies that a sonorant following a prior sonorant will take the prior sonorant's value (+/-) for voicing. It is equivalent to the union of two rules `[-son] > [-voi] / [-son,-voi] __` and `[-son] > [+voi] / [-son,+voi] __`.
+Exampleː `[-son] > [αvoi] / [-son,αvoi] __` 
+
+This rule specifies that a sonorant following a prior sonorant will take the prior sonorant's value (+/-) for voicing. It is equivalent to the union of two rules `[-son] > [-voi] / [-son,-voi] __` and `[-son] > [+voi] / [-son,+voi] __`.
 
 Note that although the *convention* for alpha symbols is to use Greek letters, any symbol other than '+', '-', or '0' before a feature in a feature matrix will be treated as an alpha symbol. 
 
