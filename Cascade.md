@@ -95,7 +95,7 @@ For more information on representing segments, see the 'Representations' wiki pa
 
 ### Null Symbol `∅`
 
-The null symbol is used to represent insertion or deletion in a sound change. In a deletion rule, a sound becomes `∅`, as seen in the h-deletion rule in [Example 1 above and the following two examples](#example_1). 
+The null symbol is used to represent insertion or deletion in a sound change. In a deletion rule, a sound becomes `∅`, as seen in the h-deletion rule in [Example 1 above and the following two examples](#example-1). 
 
 In an insertion rule, `∅` becomes is replaced with a sound, as seen in the hypothetical anaptyxis rule below, inserting schwa to break up any consonant cluster: 
 
