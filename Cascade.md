@@ -229,6 +229,33 @@ For example the above rule would be formulated as follows below:
 
 `{j k;k} > {c;c} / __ [+syl,+front] `
 
+### Morpheme boundary '+' 
+
+The symbol '+', when separated by spaces, is used to mark a morphemic boundary. 
+Beware that failing to separate it from a space after a closing parenthesis will cause it to be interpreted as part of a [one or more optionality parenthesis](#optionality-parentheses). 
+This symbol is not used in any of the -CLEF cascades as Pope 1934 did not assert any sound changes that were conditioned in terms of a morpheme boundary (unlike a word boundary) and it did not seem necessary for the debugging process in making DiaCLEF. Unlike processes conditioned on word boundaries, that sound changes have ever been or could ever be conditioned on morpheme boundaries is contentious ; this is part of a broader debate concerning the possibility of grammatically conditioned sound change. 
+Both reports of such morpheme-boundary conditioned phenomena and competing analyses that offer other explanations for these abound (see Hill 2014; Enger 2013; Anttila 1972; Hock 1976). 
+In addition to views that the possibility of morpheme-boundary-conditioned sound change is either impossible (Kiparsky 1973) or necessarily possible (Hyman & Moxley 1996; Anttila 1972), another view asserts that sound change necessarily originates in exclusively phonetically-motivated (synchronic) processes that cannot be morphologically conditioned *at first* but can acquire such extra-phonological conditioning (including in morphology) as it passes from synchrony into diachrony (Janda & Joseph 2003). 
+
+DiaSim is built in the Neogrammarian tradition but is not intended to be restricted to those who adhere to any side of this debate: the user can opt to use or not use the morpheme bound. 
+For how to use it correctly, we will refer to one well-known proposal of a morpheme-bound conditioned sound change in a branch of Bantu, whereby /k/ palatalized before /i/, across a morpheme boundary (Hyman & Moxley 1996: 274). This would be expressed as follows ([c] being a voiceless palatal stop): 
+
+`k > c / + __ i `
+
+Further examples in this section will use synchronic processes, whose conditioning on morphological factors is less controversial as they are not claimed to constitute proper sound changes, but they are intended to illustrate how to express morphological conditioning in the same environments *diachronically* should it be deemed necessarily. 
+
+Note that some processes that are described as operating at the morpheme boundary in fact operate at the morpheme boundary *and* the word boundary. 
+Although we are not aware of any cases where this became diachronically relevant, in case such a case arises, this must be explicitly specified using a bracketed disjunction. 
+For example, many English varieties are analyzed as having a *synchronic* rule that inserts a glide before a morpheme boundary *or* a word boundary; typically this occurs after vowels that are high (or underlyingly high -- see Uffmann 2010), but in non-rhotic dialects [ɹ] may be inserted after non-high vowels (in many dialects, especially /ɔ/ and/or /ə/), leading to [ɹ]-insertion both before a morpheme boundary ("draw-[ɹ]-ing") and at a word boundary ("law-[ɹ]-and order"). Thus, to capture this behavior, should it for some reason become necessary for a diachronic system for reasons unclear at present but not impossible, the following rule formulation would be necessary, with a *bracketed disjunction* (see below) clarifying that this sandhi process operates across either a word boundary or a morpheme boundary. 
+
+` ∅ > ɹ / [+syl,-hi] __ {+;#} [+syl] `
+
+This bracketed disjunction is likewise the way to express analyses that treat Spanish e-prosthesis as both word-initial and morpheme-initial given cases like *Checoeslovaquia* (Janda & Joseph 2003): 
+
+`∅ > e / {+;#} __ s [+cons] `
+
+Note also that '+' notation is not to be used for processes that, while perhaps initially phonetically motivated, are conditioned on specific morphemes and not others in a way that is no longer phonetically or even phonologically predictable. 
+For example, consider the case of the (synchronic) Jita rhotic assibiliation process (Downing 2007). This process changes /ɾ/ into /s/ before a set of morphemes starting in /i/ or /j/ cannot actually be represented by a (synchronic) rule "ɾ -> s / __ + [+hi,+front]", because there are other morphemes starting in /i/ or /j/ that do not trigger assibilation. In this case, the process clearly involves morphological knowledge of which affixes (don't) trigger the process (Hamann 2014), and thus it lies outside the purview of DiaSim, a diachronic phonological system. 
 
 # Commenting 
 
