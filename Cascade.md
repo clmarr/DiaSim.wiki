@@ -44,7 +44,7 @@ If instead the h-deletion occurred everywhere except word-initially, the rule wo
 
 `h > ∅ / @ __`
 
-Now, the context is specified. using `@` (DiaSim's "[amorphous segmental](#amorphous_segmental)), we've said that the change only happens when a sound is present in the word before the `h`.
+Now, the context is specified. using `@` (DiaSim's "[amorphous segmental](#amorphous_segmental)"), we've said that the change only happens when a sound is present in the word before the `h`.
 
 ### Example 3
 
