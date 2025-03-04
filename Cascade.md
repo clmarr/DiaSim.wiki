@@ -207,10 +207,16 @@ There are three types of optionality parentheses:
 
 - `(`...`)`: Something occurs 0 or 1 times. 
 
-This is seen in the centralization of countertonic /e/ in Early Old French, which occurred before either another vowel, or a consonant then another vowel, as shown below:
+- `(`...`)*`: Something occurs 0 or more times. This can be used for rules that "see through" certain types of segments or sequences between the mutating segments and the triggers, as seen for example in the [vowel harmony rule showing alpha feature usage above](#Progressive_vowel_harmony_example).
+
+- `(`...`)+`: Something occurs 1 or more times. This is seen for the [word final vowel closing rule example above](#vowel-raising-example)
+
+
+For a general example, consider the centralization of countertonic /e/ in Early Old French, which occurred before either another vowel, or a consonant then another vowel, as shown below:
 
 `ˌe > ˌə / __ ([+cons]) [+syl]`
 
+Some things are worth taking into account when using any sort of optionality parentheses. 
 Usage on the input side of the arrow will mean that the material enclosed will be absorbed into the scope of the segment *sequence* that is replaced (deterministically) with the material on the output side. 
 An example in a k-palatalization process that absorbs a prior /j/: is shown below: 
 
@@ -222,10 +228,6 @@ Instead, if feature matrices are not involved (see parenthetial statement below)
 For example the above rule would be formulated as follows below: 
 
 `{j k;k} > {c;c} / __ [+syl,+front] `
-
-- `(`...`)*`: Something occurs 0 or more times. This can be used for rules that "see through" certain types of segments or sequences between the mutating segments and the triggers, as seen for example in the [vowel harmony rule showing alpha feature usage above](#Progressive_vowel_harmony_example).
-
-- `(`...`)+`: Something occurs 1 or more times.
 
 
 # Commenting 
