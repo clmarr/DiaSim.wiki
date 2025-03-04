@@ -141,6 +141,8 @@ In an insertion rule, `∅` becomes is replaced with a sound, as seen in the hyp
 ∅ > ə / [+cons] __ [+cons] 
 ```
 
+As seen in the [/r/-metathesis rule above](#r-metathesis-rule), nulls can also be a useful way to write metathesis rules as a single rule rather than multiple rules.
+
 ### Word Boundary Symbol `#`
 
 The word boundary symbol marks a word boundary. A word boundary occurring in the prior context is a word-initial boundary, while a word boundary occuring in the posterior context is a word-final boundary. For example, a context specified as `/ # __` means the rule will apply only word-initially.
