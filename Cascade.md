@@ -115,7 +115,8 @@ Example: `[-son] > [αvoi] / [-son,αvoi] __`
 This rule specifies that a sonorant following a prior sonorant will take the prior sonorant's value (+/-) for voicing. It is equivalent to the union of two rules `[-son] > [-voi] / [-son,-voi] __` and `[-son] > [+voi] / [-son,+voi] __`. 
 Using alpha features in this way, whereby alpha variables connect feature specifications in the output to specifications of the same feature in the context, constitute assimilation rules. 
 However, although this is probably the most likely use case, this is not the only way to use alpha rules. 
-The [rule exemplified below that simultaneously makes stressed vowels tense, and unstressed vowels lax](#stress-to-length-rule) exemplifies such a use case where an alpha specification is used in the input for one feature and in the output for another. 
+Another use case is phenomena where a certain feature moves from one segment to another, mapping alpha feature specifications in the input to the same features for a different segment in the output, is seen in the (stress-preserving) transformation from [rising to falling diphthongs based on a development in the history of French](#diphthong-prominence-shift-rule).
+The [rule exemplified below that simultaneously makes stressed vowels tense, and unstressed vowels lax](#stress-to-length-rule), exemplifying a use case where an alpha specification is used in the input for one feature and in the output for another.  
 A case where an alpha specification is used for two different features in the same feature matrix is seen in the [adjacent vowel-raising example](#vowel-raising-example). 
 
 Note that although the *convention* for alpha symbols is to use Greek letters, any symbol other than '+', '-', or '0' before a feature in a feature matrix will be treated as an alpha symbol. 
@@ -136,6 +137,14 @@ This rule raises only vowels whose roundness matches their backness: /ɛ/ (-roun
 Note that the (..)+ before the word boundary in the context indicates that one or more consonants must be present before the mutating segment and the word boundary. 
 
 `[+syl,αback,αround] > [+hi,-lo] / __ ([+cons])+ #`
+
+### Diphthong prominence shift rule
+
+The following rule shows how to use alpha features to have features survive on a different segment. 
+It is a formulation for a historical rule in Old French that changed falling diphthongs to rising diphthongs > i.e. uj > wi, yj > ɥi. 
+Because stress is only marked on syllabic segments, not glides, alpha features must be used to ensure that the newly syllabic second element inherits the stress -- unstressed (-stres,-prim], primarily stressed (+stres,+prim), or secondarily stressed (+stres,-prim) -- from the recently glided first element. 
+
+`[+syl,αstres,βprim] [-cons,-syl,+hi] > [-syl] [+syl,αstres,βprim]`
 
 ### Progressive vowel harmony example
 The following example illustrates how rules would be used to denote a case of progressive vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
