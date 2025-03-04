@@ -127,7 +127,7 @@ Negative alpha values are not yet supported, but when they are, they will be ind
 The following rule shows how alpha specifications for a feature in the input with a different feature in the output can be used to force the equivalence of one feature to another. 
 In this case, vowels that have primary stress [+prim] are made tense, and vowels that do not [-prim] are made lax, without a need for two separate rules. 
 
-`[αprim] > [αtense]'
+`[αprim] > [αtense]`
 
 ### Vowel raising example
 
