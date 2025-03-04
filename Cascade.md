@@ -60,7 +60,7 @@ The format of feature specification is as follows:
 
 - Sets of features must be enclosed in square brackets `[`...`]`. Each set of brackets corresponds to one segment that matches the specified feature(s).
 
-- Every feature must be specified for a value, which can be `+`, `-`, `0`, or any lowercase Greek letter (see ['Alpha-features' below](#Alpha-features)). `0`, which marks "unspecified" (i.e. the feature is inapplicable, for example [delrel], or delayed release, where there was never an obstruction to release).  
+- Every feature must be specified for a value, which can be `+`, `-`, `0`, or any lowercase Greek letter (see ['Alpha-features' below](#Alpha-features)). `0`, which marks "unspecified" (i.e. the feature is inapplicable, for example [delrel], or delayed release, where there was never an obstruction to release), is recommended to never be used.
 
     For example, `[+voi]` will match any voiced segment.
 
