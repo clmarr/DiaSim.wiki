@@ -72,7 +72,7 @@ This rule exemplifies how to notate a coalescence rule, such as that of /l/ and 
 This rule shows how to write rules with feature matrices used at least once in the output: each 'place' in the input must align to each 'place' in the output, so it is clear which segment the output feature matrix is intended to transform. 
 This rule makes any cluster consisting of a voiced coronal followed by an approximant into an r followed by the fricative at the same place as the approximant.
 
-`[+cor,+voi] [-cons,-syl] > r [+cons]'
+`[+cor,+voi] [-cons,-syl] > r [+cons]`
 
 ### Vowel nasal coalescence rule
 
