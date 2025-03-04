@@ -68,7 +68,7 @@ The format of feature specification is as follows:
 
     For example, `[-son,-cont]` will be used to match a segment that is a stop or affricate.
 
-### Alpha-features
+## Alpha-features
 
 As is conventional, lowercase Greek letters can be used in DiaSim as a sort of 'variable' for a feature's value.
 
@@ -79,6 +79,11 @@ This rule specifies that a sonorant following a prior sonorant will take the pri
 Note that although the *convention* for alpha symbols is to use Greek letters, any symbol other than '+', '-', or '0' before a feature in a feature matrix will be treated as an alpha symbol. 
 
 Negative alpha values are not yet supported, but when they are, they will be indicated by use of a '!' followed by the alpha symbol that is being negated. 
+
+### Progressive vowel harmony example
+The following example illustrates how rules would be used to denote a case of progressive vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
+
+`[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
 
 ### Tying Features to Symbols
 
@@ -118,13 +123,10 @@ There are three types of optionality parentheses:
 
 - `(`...`)`: Something occurs 0 or 1 times.
 
-- `(`...`)*`: Something occurs 0 or more times.
+- `(`...`)*`: Something occurs 0 or more times. This can be used for rules that "see through" certain types of segments or sequences between the mutating segments and the triggers, as seen for example in the [vowel harmony rule showing alpha feature usage above](#Progressive_vowel_harmony example).
 
 - `(`...`)+`: Something occurs 1 or more times.
 
-An example rule for illustrating a case of vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
-
-`[+syl] > [αfront,βback] / [+syl,αfront,βback] ([-syl])* __`
 
 # Commenting 
 
