@@ -80,7 +80,7 @@ Negative alpha values are not yet supported, but when they are, they will be ind
 
 ### Tying Features to Symbols
 
-Feature values are assigned to segments according to the user's symbol definitions file. The default symboldefs.csv contains definitions for most IPA symbols.
+Feature values are assigned to segments according to the user's symbol definitions file. The default symbolDefs.csv contains definitions for most IPA symbols. Diacritics definitions, by default supplied by the file 'currentSymbolDiacriticDefs.txt' may be used during runtime to define symbols for unseen feature vectors that result from sound changes, or to determine the feature vector of undefined symbols by applying the feature specifications of (a) diacritic(s) to the predefined symbol that is present once they are removed. 
 
 For more information on representing segments, see the 'Representations' wiki page.
 
