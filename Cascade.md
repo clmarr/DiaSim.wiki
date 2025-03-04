@@ -197,13 +197,31 @@ A classic example would be West Romance/Brythonic intervocalic lenition, which "
 
 `[-voi] > [+voi] / [-cons] __ ({r;l}) [-cons]`
 
+It is currently not possible to use feature matrices within disjunctions in the input (although it is possible in the context. 
+
 ### Optionality parentheses
 
 Optionality parentheses are used to specify segments that are optional in inputs or contexts; they cannot be used in outputs. 
 
 There are three types of optionality parentheses:
 
-- `(`...`)`: Something occurs 0 or 1 times.
+- `(`...`)`: Something occurs 0 or 1 times. 
+
+This is seen in the centralization of countertonic /e/ in Early Old French, which occurred before either another vowel, or a consonant then another vowel, as shown below:
+
+`ˌe > ˌə / __ ([+cons]) [+syl]`
+
+Usage on the input side of the arrow will mean that the material enclosed will be absorbed into the scope of the segment *sequence* that is replaced (deterministically) with the material on the output side. 
+An example in a k-palatalization process that absorbs a prior /j/: is shown below: 
+
+`(j) k > c / __ [+syl,+front]`
+
+Note however currently since August 2023 the capacity to use optionality parentheses in the input is blocked as it is unclear that it would operate without errors. 
+This may be resolved in 2025; if you need it resolved, please contact clmarr. 
+Instead, if feature matrices are not involved (see parenthetial statement below) , disjunctions should should instead to accomplish the same transformation. 
+For example the above rule would be formulated as follows below: 
+
+`{j k;k} > {c;c} / __ [+syl,+front] `
 
 - `(`...`)*`: Something occurs 0 or more times. This can be used for rules that "see through" certain types of segments or sequences between the mutating segments and the triggers, as seen for example in the [vowel harmony rule showing alpha feature usage above](#Progressive_vowel_harmony_example).
 
