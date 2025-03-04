@@ -30,7 +30,12 @@ Rules are of the type `A > B` or `A > B / C __ D`, where:
 
 Spaces must be present between each of these elements.
 
-There are some facts to keep in mind if multiple segments are in either the input or the output. If there are the same number of segments on either side, each will be mapped to the segment at the corresponding place. If only phones are used for segments in the input and output, then the input sequence will be replaced with the output sequence, as seen in [the lateral-yod coalescence rule below](#lateral-yod-coalescence-rule).
+There are some facts to keep in mind if multiple segments are in either the input or the output. If there are the same number of segments on either side, each will be mapped to the segment at the corresponding place. If only phones are used for segments in the input and output, then the input sequence will be replaced with the output sequence, as seen in [the lateral-yod coalescence rule below](#lateral-yod-coalescence-rule). 
+
+If any [feature matrices are used](#feature-specification) are used in the output, then there must be the same number of input and output segments specified. They will be mapped by position: the first segment in the input will become the first segment in the output (replaced if it is a phone in the output, or transformed if it is a feature matrix), likewise for the second, and so forth, as seen in the [cluster rhotacism and fortition rule below](#cluster-rhotacism-rule). 
+
+If this transformation effectively involves an insertion or a deletion as well (which is often the case for breaking or coalescence phenomena), a null must be used in the input or output respectively. The use of the null in the input for coalescence is exemplified for [vowel nasalization below](#vowel-nasal-coalescence-rule), juxtaposed with an analogous case for [denasalizing breaking in hiatus before another vowel](#nasal-vowel-breaking-rule). 
+
 
 ### H deletion example 1
 
@@ -62,6 +67,31 @@ This rule exemplifies how to notate a coalescence rule, such as that of /l/ and 
 
 `l j > ʎ`
 
+### Cluster rhotacism rule
+
+This rule shows how to write rules with feature matrices used at least once in the output: each 'place' in the input must align to each 'place' in the output, so it is clear which segment the output feature matrix is intended to transform. 
+This rule makes any cluster consisting of a voiced coronal followed by an approximant into an r followed by the fricative at the same place as the approximant.
+
+`[+cor,+voi] [-cons,-syl] > r [+cons]'
+
+### Vowel nasal coalescence rule
+
+This rule below, which transforms a vowel-nasal consonant sequence into a single nasal vowel, exemplifies how to use the null symbol in a multi-segment rule involving features: it must be aligned to the same place as the segment being deleted. If the null symbol were not used, it would not be inherently clear which segment the feature matrix [+nas] was applying to. 
+
+`[+syl] [+nas,+cons] > [+nas] ∅` 
+
+### Nasal vowel breaking rule 
+
+This rule exemplifies how to use a null for a breaking rule using features. It transforms a nasal vowel into a sequence of an oral vowel followed by n before another vowel. 
+
+`[+syl,+nas] ∅ > [-nas] n / __ [+syl]`
+
+### R metathesis rule 
+
+This rule shows how to use null symbols for metathesis rules. It is a cluster repair rule that changes CVrC sequences into CrVC sequences, perhaps reminiscent of the diachrony of some South Slavic languages. [The disjunction that is seen as the first element in the input](#disjunctions) means "either a vowel or the word onset". Note that it is critical that vowel is used as the "middle" element so it can be mapped, with the dummy feature matrix [+syl], chosen because it changes nothing. Writing the rule this way avoids having to make two separate rules. 
+
+`∅ [+syl] r > r [+syl] ∅ / {#;[+syl]} [+cons] __ [+cons]`
+
 ## Feature Specification
 
 The format of feature specification is as follows:
@@ -80,7 +110,7 @@ The format of feature specification is as follows:
 
 As is conventional, lowercase Greek letters can be used in DiaSim as a sort of 'variable' for a feature's value.
 
-Exampleː `[-son] > [αvoi] / [-son,αvoi] __` 
+Example: `[-son] > [αvoi] / [-son,αvoi] __` 
 
 This rule specifies that a sonorant following a prior sonorant will take the prior sonorant's value (+/-) for voicing. It is equivalent to the union of two rules `[-son] > [-voi] / [-son,-voi] __` and `[-son] > [+voi] / [-son,+voi] __`.
 
@@ -119,13 +149,15 @@ The word boundary symbol marks a word boundary. A word boundary occurring in the
 
 The amorphous segmental represents any sound. It can be used to represent changes that do NOT occur in phones that border a word boundary. For example, a context specified as `/ @ __` means the rule will apply anywhere that is NOT word initial, [as seen in the second h-deletion example above](#h-deletion-example-2).
 
-### Specifying Disjunctions with `{`...`;`...`}`
+### Disjunctions
 
 In cases where multiple rules of the same structure would be needed, the `{`...`;`...`}` notation for disjunctions can be used as a shorthand. The number of disjoined features must be the same on both sides of the `>` sign.
 
 For example, a language might have a debuccalization change where /t/ becomes /ʔ/ and /f/ becomes /h/. These two changes could be expressed with a single disjunctive rule as `{t;f} > {ʔ;h}`.
 
-### Specifying Optional Segments with `(`...`)`
+### Optionality parentheses
+
+Optionality parentheses are used to specify segments that are optional in inputs or contexts; they cannot be used in outputs. 
 
 There are three types of optionality parentheses:
 
