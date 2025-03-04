@@ -48,7 +48,7 @@ Now, the context is specified. using `@` (DiaSim's "[amorphous segmental](#amorp
 
 ### Example 3
 
-What if `h` is dropped intervocalically? The rule to represent this would look something like:
+What if `h` is dropped between vocoids (vowels or glides)? The rule to represent this would look something like:
 
 `h > ∅ / [-cons] __ [-cons]`
 
@@ -90,7 +90,13 @@ For more information on representing segments, see the 'Representations' wiki pa
 
 ### Null Symbol `∅`
 
-The null symbol is used to represent insertion or deletion in a sound change. In a deletion rule, a sound becomes `∅`. In an insertion rule, `∅` becomes a sound.
+The null symbol is used to represent insertion or deletion in a sound change. In a deletion rule, a sound becomes `∅`, as seen in the h-deletion rule in [Example 1 above and the following two examples](#Example_1). 
+
+In an insertion rule, `∅` becomes is replaced with a sound, as seen in the hypothetical anaptyxis rule below, inserting schwa to break up any consonant cluster: 
+
+```
+∅ > ə / [+cons] __ [+cons] 
+```
 
 ### Word Boundary Symbol `#`
 
