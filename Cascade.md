@@ -193,6 +193,10 @@ In cases where multiple rules of the same structure would be needed, the `{`...`
 
 For example, a language might have a debuccalization change where /t/ becomes /ʔ/ and /f/ becomes /h/. These two changes could be expressed with a single disjunctive rule as `{t;f} > {ʔ;h}`.
 
+A classic example would be West Romance/Brythonic intervocalic lenition, which "saw through" posterior liquids so that -VCRV- segments were still treated as between vowels. While this process involved both voicing and spirantization, the former alone is demonstrated below:  
+
+`[-voi] > [+voi] / [-cons] __ ({r;l}) [-cons]`
+
 ### Optionality parentheses
 
 Optionality parentheses are used to specify segments that are optional in inputs or contexts; they cannot be used in outputs. 
