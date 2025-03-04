@@ -38,7 +38,7 @@ With this command you may set the gold stage at which you desire the **confusion
 
 ### `1`: Setting a pivot point
 
-Setting a pivot point is a prerequisite for filtering. Pivot points can be set anywhere -- any stage, the input point, the output point, or a specific rule. Setting a pivot point is as simple as choosing this option in the suite menu and entering a string from the pivot point options shown.
+Setting a pivot point is a prerequisite for filtering. Pivot points can be set anywhere -- any stage, the input point, the output point, the gold (observed, correct) output forms, the gold forms for a specific stage if they are defined, or (as it is most often used), the point in time just before or after a specific rule operates. Setting a pivot point is as simple as choosing this option in the suite menu and entering a string from the pivot point options shown. To set a pivot point right before or after a given rule operates, you can find its number by going to option 3 from the main menu and choosing options 4, 5, or 6 as appropriate; if you use "R<NUMBER>", this will indicate the point in the cascade right before rule <NUMBER> operates; "R<NUMBER+1>" would be right afterward.
 
 ### `2`: Setting a filter sequence
 
@@ -66,6 +66,8 @@ In the query submenu, you can:
 
 - `6`: Print a list of all rules with ID number
 
+- `7`: retrieve the phonemic inventory at the designated pivot point. This can only be called if a pivot point has been defined. 
+
 ### `4`: Reviewing / analyzing filtered results
 
 In the filter analysis submenu, you canː
@@ -84,11 +86,11 @@ The context autopsy is a tool for analyzing contexts most correlated with error.
 
 When you select this option, you will be given several options for calculating error correlation:
 
-- `phi`:
+- `phi`: this uses the phi-coefficient
 
-- `f`:
+- `f`: this refers to F-score, a harmonic mean of precision (for each generated output token, how many times does it match the correct token?), and recall (for each correct output token, how many times is it matched to a generated output?)
 
-- `f<RATIO>`:
+- `f<RATIO>`: this is an F-score whereby <RATIO> is the weighting of recall in proportion to precision. I.e. higher numbers give more precedence to recall. 
 
 - `comp`: A comparison of `phi`, `f`, `f3`, and `f0.2`. A grid is printed for each of these four correlation metrics.
 
@@ -100,4 +102,4 @@ For each listed phone-to-phone confusion, the percentage of errant words compris
 
 ### `7`: Testing effects of a proposed cascade edit
 
-If you have an idea of what an edit in your cascade should be, you can test it with this tool. DiaSim can show you if the potential edit would lead to a more accurate forward reconstruction. (*This section will be expanded with more detail as the system is further developed.*)
+If you have an idea of what an edit in your cascade should be, you can test it with this tool. DiaSim can show you if the potential edit would lead to a more accurate forward reconstruction. This menu includes the command "get rule effects <RULE NUMBER>" whereby you can see all etyma changed, and how they were changed, by the rule with the number <RULE NUMBER>. (*This section will be expanded with more detail as the system is further developed.*)
