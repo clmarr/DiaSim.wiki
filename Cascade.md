@@ -112,11 +112,30 @@ As is conventional, lowercase Greek letters can be used in DiaSim as a sort of '
 
 Example: `[-son] > [αvoi] / [-son,αvoi] __` 
 
-This rule specifies that a sonorant following a prior sonorant will take the prior sonorant's value (+/-) for voicing. It is equivalent to the union of two rules `[-son] > [-voi] / [-son,-voi] __` and `[-son] > [+voi] / [-son,+voi] __`.
+This rule specifies that a sonorant following a prior sonorant will take the prior sonorant's value (+/-) for voicing. It is equivalent to the union of two rules `[-son] > [-voi] / [-son,-voi] __` and `[-son] > [+voi] / [-son,+voi] __`. 
+Using alpha features in this way, whereby alpha variables connect feature specifications in the output to specifications of the same feature in the context, constitute assimilation rules. 
+However, although this is probably the most likely use case, this is not the only way to use alpha rules. 
+The [rule exemplified below that simultaneously makes stressed vowels tense, and unstressed vowels lax](#stress-to-length-rule) exemplifies such a use case where an alpha specification is used in the input for one feature and in the output for another. 
+A case where an alpha specification is used for two different features in the same feature matrix is seen in the [adjacent vowel-raising example](#vowel-raising-example). 
 
 Note that although the *convention* for alpha symbols is to use Greek letters, any symbol other than '+', '-', or '0' before a feature in a feature matrix will be treated as an alpha symbol. 
 
 Negative alpha values are not yet supported, but when they are, they will be indicated by use of a '!' followed by the alpha symbol that is being negated. 
+
+### Stress to tensing rule
+
+The following rule shows how alpha specifications for a feature in the input with a different feature in the output can be used to force the equivalence of one feature to another. 
+In this case, vowels that have primary stress [+prim] are made tense, and vowels that do not [-prim] are made lax, without a need for two separate rules. 
+
+`[αprim] > [αtense]'
+
+### Vowel raising example
+
+This rule, representing a closed final syllable vowel raising rule in Surselvan Romansch (taken from Montreuil 1977: 37; modified for simplicity and clarity for our purposes here), shows how an alpha specification may be used for different features within the same feature matrix. 
+This rule raises only vowels whose roundness matches their backness: /ɛ/ (-round,-back) and /o/ (+round,+back) would be raised, while /ø/ (+round,-back) and /ɑ/ (-round,+back) would not. 
+Note that the (..)+ before the word boundary in the context indicates that one or more consonants must be present before the mutating segment and the word boundary. 
+
+`[+syl,αback,αround] > [+hi,-lo] / __ ([+cons])+ #`
 
 ### Progressive vowel harmony example
 The following example illustrates how rules would be used to denote a case of progressive vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
@@ -275,6 +294,8 @@ Hyman & Moxley 1996 = Hyman, L. and Moxley, J. 1996. "The morpheme in phonologic
 
 Janda & Joseph 2003 = Janda, R. & Joseph, B. D. 2003. "Reconsidering the Canons of Sound CHange: Towards a 'Big Bang' Theory". In Blake, B. and Burridge, K. (eds), *Selected Papers from the 15th International Conference on Historical Linguistics, Melbourne, 13--17 August 2001*. Amsterdam: John Benjamins Co. Pp205-219. 
 
-Kiparsky 1973 = Kiparsky, P. "Abstractness, opacity and global rules. Three dimensions of linguistic theory". Ed. by Fujimura, O. Tokyo: TEC. 57-86. 
+Kiparsky 1973 = Kiparsky, P. 1973 "Abstractness, opacity and global rules. Three dimensions of linguistic theory". Ed. by Fujimura, O. Tokyo: TEC. 57-86. 
+
+Montreuil 1977 = Montreuil, J-P. 1977. "Vowel alternation in the Romansch dialect of Surselvan". PhD., University of Texas at Austin. 
 
 Uffmann 2010 = Uffmann, C. 2010. "The non-trivialness of segmental representations". Paper presented at *Old World Conference on Phonology (OCP) 7*, Nice. 
