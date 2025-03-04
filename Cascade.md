@@ -122,6 +122,7 @@ A case where an alpha specification is used for two different features in the sa
 Note that although the *convention* for alpha symbols is to use Greek letters, any symbol other than '+', '-', or '0' before a feature in a feature matrix will be treated as an alpha symbol. 
 
 Negative alpha values are not yet supported, but when they are, they will be indicated by use of a '!' followed by the alpha symbol that is being negated. 
+An expected use case is dissimilation, as seen in [a rule that aspirates word initial voiceless stops, and deaspirates word initial voiced stops](#aspiration-from-voicing-rule). 
 
 ### Stress to tensing rule
 
@@ -145,6 +146,13 @@ It is a formulation for a historical rule in Old French that changed falling dip
 Because stress is only marked on syllabic segments, not glides, alpha features must be used to ensure that the newly syllabic second element inherits the stress -- unstressed (-stres,-prim], primarily stressed (+stres,+prim), or secondarily stressed (+stres,-prim) -- from the recently glided first element. 
 
 `[+syl,αstres,βprim] [-cons,-syl,+hi] > [-syl] [+syl,αstres,βprim]`
+
+### Aspiration from voicing rule
+The following rule exemplifies one way negative features could be used. 
+It acts upon word-initial stops, and simultaneously aspirates ([+sg]) them if they are voiceless ([-voi]), and deaspirates them ([-sg]) if they are voiced ([+voi]).
+
+`[-cont,αvoi] > [αsg] / # __`
+
 
 ### Progressive vowel harmony example
 The following example illustrates how rules would be used to denote a case of progressive vowel harmony where vowels take on the frontness/backness of preceding vowels (regardless of if consonants are in the way):
