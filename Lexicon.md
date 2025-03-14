@@ -12,11 +12,23 @@ When this document speaks of *columns*, these contain information pertaining to 
 
 At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how *columns* in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line containing a list of all gold (attested) stages being used. These gold stages will, by definition, each have their own column for each etymon below.
 
-Stages labelled in this header are, like etyma (see below), separated by commas. Because the input and output stages are implicit in the cascade's staging, the only names used for matching to the cascade are those of intermediate stages.
+Stages labelled in this header are, like etyma (see below), separated by commas. 
+The first column, which need not be explicitly flagged in the cascade, will be treated as the input forms.
+The last column, if there is more than one column, will be interpreted as containing "gold" output forms -- observed forms for which predictions will be compared against in terms of "accuracy" and possible systematic patterning of errors. 
+The forward reconstructed output by applying each rule in the cascade ("applying the cascade") will be treated as the generated output, to be compared against these gold forms in the final column. 
 
-When no header is detected, DiaSim will assume the stages, based on the presence of gold stages in the cascade (see **Stages** below). The input, which need not be explicitly flagged in the cascade, will be treated as the first stage. Meanwhile, the forward reconstructed output by applying each rule in the cascade ("applying the cascade") will be treated as the generated output, to be compared against gold forms in the final column, or last stage, in the lexicon file. Stages that are present in the lexicon that cannot be connected with a gold-flagged stage in the cascade will cause an error- please avoid this. Stages that are marked as gold in the cascade but are not included as columns in the lexicon will be regarded as black stages.
+If there are three or more columns, DiaSim will interpret *intermediate* (not first, not last) columns as intermediate gold stages -- containing observed forms that can be compared against the predictions of applying rules in the cascade up to that stage's point in relative chronology. 
+An intermediate stage's location in relative chronology is determined by where it is flagged in the cascade file  [(explanation here)](https://github.com/clmarr/DiaSim/wiki/Cascade#stage-flagging).
+DiaSim will attempt to *match* any stages found in the header other than the first or last to stages flagged in the cascade, on the basis of sharing the same name. 
+That is to say, the point in relative chronology where the stage is flagged in the cascade will be associated to the contents of the column in the lexicon file, if and only if the column header has contains the same name in that column as flagged in that point in the cascade. 
 
-If your cascade has a mix of intermediate black stages and gold stages, you should use a header to ensure proper stage handling.
+Failures to match intermediate stages between the lexicon header and flagging in the cascade will cause "blackening": the stage concerned will be converted from a gold stage, at which point systematic comparison of predicted outputs of implementing the cascade's rules up to that point on each etymon can be compared against `gold' forms supplied by the cascade, to a black stage, at which this is not possible. 
+This will occur if a stage is flagged as gold, i.e. starting with `~`, in the cascade, but does not appear in the header of the lexicon file. 
+It will also occur if an intermediate stage in the lexicon file header is instead flagged as black (with `=`) in the cascade, or if it doesn't occur at all in the cascade.
+But beware that present (March 2025), there is a known error that occurs in certain situations involving stages present in the lexicon header but not the flagged in any way in the cascade.
+When no header is detected, DiaSim will assume the stages, based on the presence of gold or black stages in the cascade (see **Stages** below), but any gold stages flagged in the cascade will be "blackened". 
+
+If your cascade has a mix of intermediate black stages and gold stages, it is advised to use a header to ensure proper stage handling.
 
 ## Etyma
 
@@ -32,7 +44,7 @@ Blank lines can also exist in a lexicon, which may be useful for organization (e
 
 A lexicon can have any nonzero number of stages. An input stage is always required, and an attested output stage (typically corresponding to the present-day forms of your etyma) is necessary for evaluation of forward-reconstructed results (e.g. comparing predicted outcomes to actual outcomes). If the lexicon is only an input stage, all DiaSim can do is apply the sound changes from your cascade to it and output the forward reconstructed predictions, with no metrics.
 
-Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See **Stage Labels** in the **Cascade** wiki page for details.
+Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See [**Stage flagging** in the **Cascade** wiki page for details](https://github.com/clmarr/DiaSim/wiki/Cascade#stage-flagging).
 
 Each etymon in the file must have the same number of stages, that is to say the number columns must be the same throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent, to tell DiaSim to exclude it for computation throughout those stages. 
 If `...` is used when a previous stage's column in a given row had content, DiaSim will interpret this as meaning that the etymon *obsolesced*, and remove it from the lexicon at this stage.
