@@ -4,6 +4,10 @@ Presently there are two publicly available lexicon files provided in this reposi
 
 # Lexicon Format
 
+The first row of the lexicon file that contains content other than comments will be interpreted as the header if flagged with `=`, and subsequent lines with content will be interpreted as *lexical*, i.e. they contain information constituting an etymon.
+If the first line with non-comment content is not flagged, all lines with content will be treated as lexical lines. 
+When this document speaks of *columns*, these contain information pertaining to different diachronic stages, and are delimited in each row by a comma; there must be the same number in each row (thus, the lexicon is essentially a .csv file). 
+
 ## Header
 
 At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how *columns* in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line containing a list of all gold (attested) stages being used. These gold stages will, by definition, each have their own column for each etymon below.
@@ -18,7 +22,7 @@ If your cascade has a mix of intermediate black stages and gold stages, you shou
 
 Each line (etymon) in a lexicon file consists of:
 
-* Comma-separated representations of the etyma for each stage ([see **Stages below**](https://github.com/clmarr/DiaSim/wiki/Lexicon#stages)). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional symbols. [See the **Representations** page](https://github.com/clmarr/DiaSim/wiki/Representations) for more information.
+* Comma-separated phonemic representations of the etyma for each stage ([see **Stages**](https://github.com/clmarr/DiaSim/wiki/Lexicon#stages)). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional phone symbols. [See the **Representations** page](https://github.com/clmarr/DiaSim/wiki/Representations) for more information. Phonemic representations at the first column (input stage) constitute the input forms, while those in the last (output stage) constitute the observed, or *gold*, outcome forms, that the cascade is attempting to predict by operating ordered sound change on the input forms. Content in columns between the first and last, if there are any, constitute *gold* forms to be predicted at the *intermediate* diachronic stages named in that column's cell in the header. 
 
 * An optional (but recommended) comment clause. This is initiated with `$`, and everything after `$`, if flagged, will be treated as part of the comment. Comments are ignored by DiaSim; it is conventional to use comments to indicate an identifier for the form (for example, its spelling in the source language or outcome), source attribution, and any other relevant notes, such as etymological disputes.
 
@@ -31,6 +35,8 @@ A lexicon can have any nonzero number of stages. An input stage is always requir
 Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See **Stage Labels** in the **Cascade** wiki page for details.
 
 Each etymon in the file must have the same number of stages, that is to say the number columns must be the same throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent, to tell DiaSim to exclude it for computation throughout those stages. 
+If `...` is used when a previous stage's column in a given row had content, DiaSim will interpret this as meaning that the etymon *obsolesced*, and remove it from the lexicon at this stage.
+Conversely, if there is content in a column for which previous column's in the row contained `...`, DiaSim will interpret this as a word *entering* the lexicon at this point (i.e. coinage, borrowing, etc.). 
 
 ## Example Etymon
 An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin "input" stage and a Modern French "output" stage) as well as a conventional comment:
