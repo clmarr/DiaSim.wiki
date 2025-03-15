@@ -7,6 +7,7 @@ Presently there are two publicly available lexicon files provided in this reposi
 The first row of the lexicon file that contains content other than comments will be interpreted as the header if flagged with `=`, and subsequent lines with content will be interpreted as *lexical*, i.e. they contain information constituting an etymon.
 If the first line with non-comment content is not flagged, all lines with content will be treated as lexical lines. 
 When this document speaks of *columns*, these contain information pertaining to different diachronic stages, and are delimited in each row by a comma; there must be the same number in each row (thus, the lexicon is essentially a .csv file). 
+
 ## Etyma
 
 Each line (etymon) in a lexicon file consists of:
@@ -18,7 +19,7 @@ Each line (etymon) in a lexicon file consists of:
 Blank lines can also exist in a lexicon, which may be useful for organization (e.g. separating all etyma beginning with a certain letter from others).  Lines consisting solely of a comment are also valid (since, for DiaSim, they are no different from a blank line).
 
 
-## Example Etymon
+### Example Etymon
 An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin "input" stage and a Modern French "output" stage) as well as a conventional comment:
 
 ```
@@ -30,6 +31,14 @@ The same word in FLLAPS.txt, which contains six stages:
 ˌɑ w i k ˈe l l oː s , ˌɑ w c ˈɛ l l o s , ˌɔ j z ˈɛ ɫ s , w ˌɛ z e̯ ˈa w s , w ˌɛ z ə̯ ˈoː s , w a z o $oiseaux. "Birds". Unattested in Classical Latin, but this form was inherited across Italo-Western Romance. OFII per Pope 1934 s538
 ```
 
+### Absent and unattested etyma 
+
+The contents of this section pertain to ongoing expansion of DiaSim's abilities in March 2025.
+These capabilities may not yet be fully functional and debugged (stay tuned).
+If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent, to tell DiaSim to exclude it for computation throughout those stages. 
+If `...` is used when a previous stage's column in a given row had content, DiaSim will interpret this as meaning that the etymon *obsolesced*, and remove it from the lexicon at this stage of the simulation.
+Conversely, if there is content in a column for which previous column's in the row contained `...`, DiaSim will interpret this as a word *entering* the lexicon at this point (i.e. coinage, borrowing, etc.). 
+For an etymon that is *unattested* at a given stage, instead use `>*`, and no insertion or deletion will be made. 
 
 ## Header
 
@@ -41,10 +50,9 @@ A lexicon can have any nonzero number of stages.
 An input stage is always required, and an attested output stage (typically corresponding to the present-day forms of your etyma) is necessary for evaluation of forward-reconstructed results (e.g. comparing predicted outcomes to actual outcomes). 
 If the lexicon is only an input stage, all DiaSim can do is apply the sound changes from your cascade to it and output the forward reconstructed predictions, with no metrics.
 Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See [**Stage flagging** in the **Cascade** wiki page for details](https://github.com/clmarr/DiaSim/wiki/Cascade#stage-flagging).
-Each etymon in the file must be marked for the same number of stages, or else errors will occur to preempt ambiguity: that is to say, the number columns must be the same throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent, to tell DiaSim to exclude it for computation throughout those stages. 
-If `...` is used when a previous stage's column in a given row had content, DiaSim will interpret this as meaning that the etymon *obsolesced*, and remove it from the lexicon at this stage of the simulation.
-Conversely, if there is content in a column for which previous column's in the row contained `...`, DiaSim will interpret this as a word *entering* the lexicon at this point (i.e. coinage, borrowing, etc.). 
+Each etymon in the file must be marked for the same number of stages, or else errors will occur to preempt ambiguity: that is to say, the number columns must be the same throughout the entire file. 
 
+ 
 ### Stages in the header
 
 A header may be used to declare the names of stages so they may be *matched* to their points in the relative chronology as indicated in the cascade file. 
