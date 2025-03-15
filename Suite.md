@@ -68,6 +68,8 @@ In the query submenu, you can:
 
 - `7`: retrieve the phonemic inventory at the designated pivot point. This can only be called if a pivot point has been defined. 
 
+- `8`: get any comments left in the lexicon file for an etymon (headed by `$`), by its ID. 
+
 ### `4`: Reviewing / analyzing filtered results
 
 In the filter analysis submenu, you canː
