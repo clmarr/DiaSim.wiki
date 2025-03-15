@@ -22,7 +22,7 @@ Each etymon in the file must be marked for the same number of stages, or else er
 If `...` is used when a previous stage's column in a given row had content, DiaSim will interpret this as meaning that the etymon *obsolesced*, and remove it from the lexicon at this stage of the simulation.
 Conversely, if there is content in a column for which previous column's in the row contained `...`, DiaSim will interpret this as a word *entering* the lexicon at this point (i.e. coinage, borrowing, etc.). 
 
-###Stages in the header
+### Stages in the header
 
 A header may be used to declare the names of stages so they may be *matched* to their points in the relative chronology as indicated in the cascade file. 
 If your cascade has a mix of intermediate black stages and gold stages, it is advised to use a header to ensure proper stage handling.
