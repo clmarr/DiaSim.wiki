@@ -10,10 +10,25 @@ When this document speaks of *columns*, these contain information pertaining to 
 
 ## Header
 
-At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how *columns* in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line containing a list of all gold (attested) stages being used. These gold stages will, by definition, each have their own column for each etymon below.
+At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how *columns* in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line declaring, in order, the names of all stages being used: input first, output last, and intermediate stages (if there are any) in between. Each row below, pertaining to etyma, will have a cell in each column, and information in that cell, if any, pertains to the (reflex of the etymon) at that stage.
 
-Stages labelled in this header are, like etyma (see below), separated by commas. 
-The first column, which need not be explicitly flagged in the cascade, will be treated as the input forms.
+## Stages
+
+A lexicon can have any nonzero number of stages. 
+An input stage is always required, and an attested output stage (typically corresponding to the present-day forms of your etyma) is necessary for evaluation of forward-reconstructed results (e.g. comparing predicted outcomes to actual outcomes). 
+If the lexicon is only an input stage, all DiaSim can do is apply the sound changes from your cascade to it and output the forward reconstructed predictions, with no metrics.
+Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See [**Stage flagging** in the **Cascade** wiki page for details](https://github.com/clmarr/DiaSim/wiki/Cascade#stage-flagging).
+Each etymon in the file must be marked for the same number of stages, or else errors will occur to preempt ambiguity: that is to say, the number columns must be the same throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent, to tell DiaSim to exclude it for computation throughout those stages. 
+If `...` is used when a previous stage's column in a given row had content, DiaSim will interpret this as meaning that the etymon *obsolesced*, and remove it from the lexicon at this stage of the simulation.
+Conversely, if there is content in a column for which previous column's in the row contained `...`, DiaSim will interpret this as a word *entering* the lexicon at this point (i.e. coinage, borrowing, etc.). 
+
+###Stages in the header
+
+A header may be used to declare the names of stages so they may be *matched* to their points in the relative chronology as indicated in the cascade file. 
+If your cascade has a mix of intermediate black stages and gold stages, it is advised to use a header to ensure proper stage handling.
+
+Stages labelled in this header are, like etyma (see below), delimited by commas. 
+The first column (first cell of the first row, the *header*), which need not be explicitly flagged in the cascade, will be treated as the input forms.
 The last column, if there is more than one column, will be interpreted as containing "gold" output forms -- observed forms for which predictions will be compared against in terms of "accuracy" and possible systematic patterning of errors. 
 The forward reconstructed output by applying each rule in the cascade ("applying the cascade") will be treated as the generated output, to be compared against these gold forms in the final column. 
 
@@ -23,12 +38,13 @@ DiaSim will attempt to *match* any stages found in the header other than the fir
 That is to say, the point in relative chronology where the stage is flagged in the cascade will be associated to the contents of the column in the lexicon file, if and only if the column header has contains the same name in that column as flagged in that point in the cascade. 
 
 Failures to match intermediate stages between the lexicon header and flagging in the cascade will cause "blackening": the stage concerned will be converted from a gold stage, at which point systematic comparison of predicted outputs of implementing the cascade's rules up to that point on each etymon can be compared against `gold' forms supplied by the cascade, to a black stage, at which this is not possible. 
-This will occur if a stage is flagged as gold, i.e. starting with `~`, in the cascade, but does not appear in the header of the lexicon file. 
+This will occur if a stage is flagged as gold in the cascade, i.e. starting with `~`, in the cascade, but does not appear in the header of the lexicon file. 
 It will also occur if an intermediate stage in the lexicon file header is instead flagged as black (with `=`) in the cascade, or if it doesn't occur at all in the cascade.
-But beware that present (March 2025), there is a known error that occurs in certain situations involving stages present in the lexicon header but not the flagged in any way in the cascade.
+But beware that present (March 2025), there is a known error that occurs in certain situations involving stages present in the lexicon header but not the flagged in any way in the cascade; this error will hopefully be removed soon (March 2025). 
 When no header is detected, DiaSim will assume the stages, based on the presence of gold or black stages in the cascade (see **Stages** below), but any gold stages flagged in the cascade will be "blackened". 
 
-If your cascade has a mix of intermediate black stages and gold stages, it is advised to use a header to ensure proper stage handling.
+Subsequent versions of DiaSim may allow users to indicate that they'd like to start "midway" in the cascade by using the name of a stage declared in the middle of the cascade file for the input column -- in this case, only rules and stages declared after that point will be reached in simulation.
+This capability has not yet been implemented as of March 2025. 
 
 ## Etyma
 
@@ -36,19 +52,10 @@ Each line (etymon) in a lexicon file consists of:
 
 * Comma-separated phonemic representations of the etyma for each stage ([see **Stages**](https://github.com/clmarr/DiaSim/wiki/Lexicon#stages)). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional phone symbols. [See the **Representations** page](https://github.com/clmarr/DiaSim/wiki/Representations) for more information. Phonemic representations at the first column (input stage) constitute the input forms, while those in the last (output stage) constitute the observed, or *gold*, outcome forms, that the cascade is attempting to predict by operating ordered sound change on the input forms. Content in columns between the first and last, if there are any, constitute *gold* forms to be predicted at the *intermediate* diachronic stages named in that column's cell in the header. 
 
-* An optional (but recommended) comment clause. This is initiated with `$`, and everything after `$`, if flagged, will be treated as part of the comment. Comments are ignored by DiaSim; it is conventional to use comments to indicate an identifier for the form (for example, its spelling in the source language or outcome), source attribution, and any other relevant notes, such as etymological disputes.
+* An optional (but recommended) comment clause. This is initiated with `$`, and everything after `$`, if flagged, will be treated as part of the comment. Comments are ignored by DiaSim; it is conventional to use comments to indicate an identifier for the form (for example, its spelling in the source language or outcome), source attribution, and any other relevant notes, such as etymological disputes. The comment clause for any etymon, given its ID can be retrieved during run time by using option `8` in submenu `3` of the diagnostic suite. IDs are by default determined by the order in which etyma are listed in the lexicon file -- the first is 0, the second 1, etc.
 
 Blank lines can also exist in a lexicon, which may be useful for organization (e.g. separating all etyma beginning with a certain letter from others).  Lines consisting solely of a comment are also valid (since, for DiaSim, they are no different from a blank line).
 
-## Stages
-
-A lexicon can have any nonzero number of stages. An input stage is always required, and an attested output stage (typically corresponding to the present-day forms of your etyma) is necessary for evaluation of forward-reconstructed results (e.g. comparing predicted outcomes to actual outcomes). If the lexicon is only an input stage, all DiaSim can do is apply the sound changes from your cascade to it and output the forward reconstructed predictions, with no metrics.
-
-Intermediate attested stages are also supported in DiaSim; the point in the cascade that the stage corresponds to must be marked in the cascade. See [**Stage flagging** in the **Cascade** wiki page for details](https://github.com/clmarr/DiaSim/wiki/Cascade#stage-flagging).
-
-Each etymon in the file must have the same number of stages, that is to say the number columns must be the same throughout the entire file. If an etymon entered the language after the input, or if it fell out of attestation before the output, you may use `...` for each stage in which the etymon is synchronically absent, to tell DiaSim to exclude it for computation throughout those stages. 
-If `...` is used when a previous stage's column in a given row had content, DiaSim will interpret this as meaning that the etymon *obsolesced*, and remove it from the lexicon at this stage.
-Conversely, if there is content in a column for which previous column's in the row contained `...`, DiaSim will interpret this as a word *entering* the lexicon at this point (i.e. coinage, borrowing, etc.). 
 
 ## Example Etymon
 An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin "input" stage and a Modern French "output" stage) as well as a conventional comment:
@@ -59,5 +66,5 @@ An example of a line from FLLex.txt representing the Modern French word \<oiseau
 
 The same word in FLLAPS.txt, which contains six stages:
 ```
-ˌɑ w i k ˈe l l oː s , ˌɑ w c ˈɛ l l o s , ˌɔ j z ˈɛ ɫ s , w ˌɛ z e̯ ˈa w s , w ˌɛ z ə̯ ˈoː s , w a z o $oiseaux. Unattested in Classical Latin, but this form was inherited across Italo-Western Romance. OFII per Pope 1934 s538
+ˌɑ w i k ˈe l l oː s , ˌɑ w c ˈɛ l l o s , ˌɔ j z ˈɛ ɫ s , w ˌɛ z e̯ ˈa w s , w ˌɛ z ə̯ ˈoː s , w a z o $oiseaux. "Birds". Unattested in Classical Latin, but this form was inherited across Italo-Western Romance. OFII per Pope 1934 s538
 ```
