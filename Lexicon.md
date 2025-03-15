@@ -7,6 +7,29 @@ Presently there are two publicly available lexicon files provided in this reposi
 The first row of the lexicon file that contains content other than comments will be interpreted as the header if flagged with `=`, and subsequent lines with content will be interpreted as *lexical*, i.e. they contain information constituting an etymon.
 If the first line with non-comment content is not flagged, all lines with content will be treated as lexical lines. 
 When this document speaks of *columns*, these contain information pertaining to different diachronic stages, and are delimited in each row by a comma; there must be the same number in each row (thus, the lexicon is essentially a .csv file). 
+## Etyma
+
+Each line (etymon) in a lexicon file consists of:
+
+* Comma-separated phonemic representations of the etyma for each stage ([see **Stages**](https://github.com/clmarr/DiaSim/wiki/Lexicon#stages)). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional phone symbols. [See the **Representations** page](https://github.com/clmarr/DiaSim/wiki/Representations) for more information. Phonemic representations at the first column (input stage) constitute the input forms, while those in the last (output stage) constitute the observed, or *gold*, outcome forms, that the cascade is attempting to predict by operating ordered sound change on the input forms. Content in columns between the first and last, if there are any, constitute *gold* forms to be predicted at the *intermediate* diachronic stages named in that column's cell in the header. 
+
+* An optional (but recommended) comment clause. This is initiated with `$`, and everything after `$`, if flagged, will be treated as part of the comment. Comments are ignored by DiaSim; it is conventional to use comments to indicate an identifier for the form (for example, its spelling in the source language or outcome), source attribution, and any other relevant notes, such as etymological disputes. The comment clause for any etymon, given its ID can be retrieved during run time by using option `8` in submenu `3` of the diagnostic suite. IDs are by default determined by the order in which etyma are listed in the lexicon file -- the first is 0, the second 1, etc.
+
+Blank lines can also exist in a lexicon, which may be useful for organization (e.g. separating all etyma beginning with a certain letter from others).  Lines consisting solely of a comment are also valid (since, for DiaSim, they are no different from a blank line).
+
+
+## Example Etymon
+An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin "input" stage and a Modern French "output" stage) as well as a conventional comment:
+
+```
+ˌɑ w i k ˈe l l oː s , w a z o $oiseaux.
+```
+
+The same word in FLLAPS.txt, which contains six stages:
+```
+ˌɑ w i k ˈe l l oː s , ˌɑ w c ˈɛ l l o s , ˌɔ j z ˈɛ ɫ s , w ˌɛ z e̯ ˈa w s , w ˌɛ z ə̯ ˈoː s , w a z o $oiseaux. "Birds". Unattested in Classical Latin, but this form was inherited across Italo-Western Romance. OFII per Pope 1934 s538
+```
+
 
 ## Header
 
@@ -41,30 +64,9 @@ Failures to match intermediate stages between the lexicon header and flagging in
 This will occur if a stage is flagged as gold in the cascade, i.e. starting with `~`, in the cascade, but does not appear in the header of the lexicon file. 
 It will also occur if an intermediate stage in the lexicon file header is instead flagged as black (with `=`) in the cascade, or if it doesn't occur at all in the cascade.
 But beware that present (March 2025), there is a known error that occurs in certain situations involving stages present in the lexicon header but not the flagged in any way in the cascade; this error will hopefully be removed soon (March 2025). 
-When no header is detected, DiaSim will assume the stages, based on the presence of gold or black stages in the cascade (see **Stages** below), but any gold stages flagged in the cascade will be "blackened". 
+
+When no header is detected, as of March 2025, DiaSim will assume the stages, based on the presence of gold or black stages in the cascade (see **Stages** below), but any gold stages flagged in the cascade will be "blackened". 
 
 Subsequent versions of DiaSim may allow users to indicate that they'd like to start "midway" in the cascade by using the name of a stage declared in the middle of the cascade file for the input column -- in this case, only rules and stages declared after that point will be reached in simulation.
 This capability has not yet been implemented as of March 2025. 
 
-## Etyma
-
-Each line (etymon) in a lexicon file consists of:
-
-* Comma-separated phonemic representations of the etyma for each stage ([see **Stages**](https://github.com/clmarr/DiaSim/wiki/Lexicon#stages)). Do not use a comma after the last stage. Spaces MUST be used to delimit ALL functional phone symbols. [See the **Representations** page](https://github.com/clmarr/DiaSim/wiki/Representations) for more information. Phonemic representations at the first column (input stage) constitute the input forms, while those in the last (output stage) constitute the observed, or *gold*, outcome forms, that the cascade is attempting to predict by operating ordered sound change on the input forms. Content in columns between the first and last, if there are any, constitute *gold* forms to be predicted at the *intermediate* diachronic stages named in that column's cell in the header. 
-
-* An optional (but recommended) comment clause. This is initiated with `$`, and everything after `$`, if flagged, will be treated as part of the comment. Comments are ignored by DiaSim; it is conventional to use comments to indicate an identifier for the form (for example, its spelling in the source language or outcome), source attribution, and any other relevant notes, such as etymological disputes. The comment clause for any etymon, given its ID can be retrieved during run time by using option `8` in submenu `3` of the diagnostic suite. IDs are by default determined by the order in which etyma are listed in the lexicon file -- the first is 0, the second 1, etc.
-
-Blank lines can also exist in a lexicon, which may be useful for organization (e.g. separating all etyma beginning with a certain letter from others).  Lines consisting solely of a comment are also valid (since, for DiaSim, they are no different from a blank line).
-
-
-## Example Etymon
-An example of a line from FLLex.txt representing the Modern French word \<oiseaux\> (pronounced /wazo/) with two stages (a Classical Latin "input" stage and a Modern French "output" stage) as well as a conventional comment:
-
-```
-ˌɑ w i k ˈe l l oː s , w a z o $oiseaux.
-```
-
-The same word in FLLAPS.txt, which contains six stages:
-```
-ˌɑ w i k ˈe l l oː s , ˌɑ w c ˈɛ l l o s , ˌɔ j z ˈɛ ɫ s , w ˌɛ z e̯ ˈa w s , w ˌɛ z ə̯ ˈoː s , w a z o $oiseaux. "Birds". Unattested in Classical Latin, but this form was inherited across Italo-Western Romance. OFII per Pope 1934 s538
-```
