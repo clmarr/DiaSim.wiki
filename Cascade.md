@@ -312,7 +312,19 @@ Black stages are *flagged* with `=`. For example:
 ```
 
 Like gold stages, black stages simply points in the cascade to denote relevant moments in history, but black stages differ in that they are not used for systematic comparison between staged outputs and gold comparanda (as gold comparanda are not supplied for them). 
-Therefore, black stages typically do not correspond to columns in the lexicon file; the only case where they do is a column that does not supply any reflexes for lexemes that the cascade has been operating on (such columns exist only to mark insertions and/or obsolescences). 
+Therefore, black stages typically do not correspond to columns in the lexicon file; the only case where they do is a *columned black stage*, as described below. 
+
+### Columned Black Stages
+
+A columned stage is a stage with a [column in the lexicon](https://github.com/clmarr/DiaSim/wiki/Lexicon). 
+The input stage is always columned therefore, as is the output and any intermediate gold stages if present. 
+You have a columned black stage when you are using column in the lexicon file that does not supply any reflexes for lexemes that the cascade has been operating on. 
+Such columns exist only to mark insertions and/or obsolescences.
+Word absence at a given stage is marked with `...` in the lexicon. 
+Having phonic content in the lexicon in a row for a column that comes after a content with `...` will be interpreted as an insertion (representing coinage, borrowing, refection, etc.): DiaSim will insert this word into the lexicon at that stage. 
+Having `...` for a row in a column that comes after a column with phonic content will meanwhile be interpreted as obsolescence: DiaSim will *remove* it from the lexicon at that point. 
+Note that these facts apply to gold stages as well (and gold stages are, again, all columned, by definition). 
+ 
 
 ## Correspondence of stages in the cascade and lexicon
 
