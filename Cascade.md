@@ -324,6 +324,9 @@ Word absence at a given stage is marked with `...` in the lexicon.
 Having phonic content in the lexicon in a row for a column that comes after a content with `...` will be interpreted as an insertion (representing coinage, borrowing, refection, etc.): DiaSim will insert this word into the lexicon at that stage. 
 Having `...` for a row in a column that comes after a column with phonic content will meanwhile be interpreted as obsolescence: DiaSim will *remove* it from the lexicon at that point. 
 Note that these facts apply to gold stages as well (and gold stages are, again, all columned, by definition). 
+Words inserted at a gold stage should not contribute to the calculation of accuracy statistics and diagnostics for that stage; 
+they will be differentiated from words not just reinserted in that the latter are functionally marked as reconstructed, which is reflected in their printed forms by being headed by a `*`. 
+When any rule is carried out on any part of the lexicon, all words in it are marked as reconstructed (as they are now not "just-inserted", and their non-inclusion in the scope of the rule is at some level hypothetical even if logically secure). 
  
 
 ## Correspondence of stages in the cascade and lexicon
