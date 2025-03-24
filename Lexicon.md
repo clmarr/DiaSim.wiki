@@ -72,7 +72,8 @@ Failures to match intermediate stages between the lexicon header and flagging in
 This will occur if a stage is flagged as gold in the cascade, i.e. starting with `~`, in the cascade, but does not appear in the header of the lexicon file. 
 It will also occur if an intermediate stage in the lexicon file header is instead flagged as black (with `=`) in the cascade, or if it doesn't occur at all in the cascade.
 Another scenario this will occur for is if a gold stage as flagged in the cascade *is* in the header, but the column consists of only deletions, insertions, and the unattestedness marker `>*`; this will be converted from a gold stage to a "columned" black stage, for which lexical data pertaining for the insertions is kept. 
-But beware that present (March 2025), there is a known error that occurs in certain situations involving stages present in the lexicon header but not the flagged in any way in the cascade; this error will hopefully be removed soon (March 2025). 
+As of March 2025, for security reasons, having stages listed in the header that cannot be found anywhere in the cascade will trigger a runtime error: make sure to keep spelling consistent, and that you didn't comment out your stage in the cascade. 
+Also, make sure that the order in which stages are flagged in the cascade does not have any "switches" with respect to the lexicon (A before B in cascade, but B before A in the header): this will also cause an error, as it would create unfortunate effects otherwise.
 
 When no header is detected, as of March 2025, DiaSim will assume the stages, based on the presence of gold or black stages in the cascade (see **Stages** below), but any gold stages flagged in the cascade will be "blackened". 
 
