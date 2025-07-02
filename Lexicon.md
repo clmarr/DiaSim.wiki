@@ -79,4 +79,5 @@ When no header is detected, as of March 2025, DiaSim will assume the stages, bas
 
 Subsequent versions of DiaSim may allow users to indicate that they'd like to start "midway" in the cascade by using the name of a stage declared in the middle of the cascade file for the input column -- in this case, only rules and stages declared after that point will be reached in simulation.
 This capability has not yet been implemented as of March 2025. 
+UPDATE: As of July 2, 2025, this capability was just released. Although debugging has been done, there may still be bugs associated with it, however -- please let me know, if so. 
 
