@@ -229,6 +229,27 @@ For example the above rule would be formulated as follows below:
 
 `{j k;k} > {c;c} / __ [+syl,+front] `
 
+### Alpha features in optionality parentheses
+
+(As of July 5, 2025, this section only concerns filters in the suite menu (see [here](https://github.com/clmarr/DiaSim/wiki/Suite#2-setting-a-filter-sequence))
+
+Concerning alpha features within optionality parentheses, there are two policies to note. 
+Alpha features that are noted only within a set of parentheses will have their values constant only within those parentheses, and this means they reset upon a repeat for repeated parenthetical structure formed in `(...)*` or `(...)+`. 
+Thus the filter below indicates a sequence of one or more CV syllables whereby the C segment shares its labiality with the V segment, but each CV could have a different labiality setting. 
+
+`([-syl,βlab] [+syl,βlab])+`
+
+The above would accept `buki`, `muwo` and `taki`, but not `tumo` or `mama`. 
+
+Meanwhile, if an alpha variable in a parenthesis also occurs outside it, it must have a single value throughout the entire sequence of segmental material being matched, or it will not be a match. 
+The filter below will therefore match sequences that consist of an initial vowel followed by a sequence of one or more repeated same-labiality-setting CV segments, with the addition that there must be a single tenseness setting for the whole setting: 
+
+`[+syl,ɛtense] ([-syl,βlab] [+syl,βlab])+`
+
+Thus, this will accept `ebuki` and `ɔpʊtɛ`, but not `æpɔti`. 
+
+Note that the functionality of these features has currently been tested for filters in the suite menu but not yet (as of July 5, 2025) for cascade rules. 
+
 ### Morpheme boundary '+' 
 
 The symbol '+', when separated by spaces, is used to mark a morphemic boundary. 
