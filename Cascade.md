@@ -151,7 +151,7 @@ Because stress is only marked on syllabic segments, not glides, alpha features m
 The following rule exemplifies one way negative features could be used. 
 It acts upon word-initial stops, and simultaneously aspirates ([+sg]) them if they are voiceless ([-voi]), and deaspirates them ([-sg]) if they are voiced ([+voi]).
 
-`[-cont,αvoi] > [αsg] / # __`
+`[-cont,αvoi] > [!αsg] / # __`
 
 
 ### Progressive vowel harmony example
