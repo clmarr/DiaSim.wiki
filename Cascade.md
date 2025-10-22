@@ -121,8 +121,30 @@ A case where an alpha specification is used for two different features in the sa
 
 Note that although the *convention* for alpha symbols is to use Greek letters, any symbol other than '+', '-', or '0' before a feature in a feature matrix will be treated as an alpha symbol. 
 
-Negative alpha values are not yet supported, but when they are, they will be indicated by use of a '!' followed by the alpha symbol that is being negated. 
-An expected use case is dissimilation, as seen in [a rule that aspirates word initial voiceless stops, and deaspirates word initial voiced stops](#aspiration-from-voicing-rule). 
+### Negative alpha-features (new November 2025) 
+
+Negative alpha features indicate feature polarity.
+They correspond to a positive (or unmarked) alpha-marked feature specification elsewhere in the rule (or filter); the value a negative alpha-marked feature matrix has for the negative-alpha-marked feature is always the *opposite* of the value a positive-alpha-marked feature will have wherever it occurs. 
+
+For example, consider the following example of a feature matrix with both positive and negative alpha marking with the same alpha character for different features: 
+
+`[-son,βsg,ǃβcont,ǃβvoi]`
+
+This feature matrix captures a class of obstruent (`-son`) consonants for which the setting of the feature sg (controlling aspiration) always has the opposite value as both the feature continuant and the feature voiced; the features continuant and voiced always have the same values. 
+So this would be true for aspirated voiceless stops such as /tʰ pʰ kʰ t͡ʃʰ/ etc., as well as voiced fricatives like /ð z v ɣ/, but not voiceless fricatives /θ s f x/, nor voiced stops aspirated or not /d dʰ b bʰ ɟ ɟʰ etc., nor voiceless unaspirated stops /t k q p/ . 
+
+One use case is dissimilation, as seen in [a rule that aspirates word initial voiceless stops, and deaspirates word initial voiced stops](#aspiration-from-voicing-rule). 
+
+Another is a repair rule like the one below, which inserts an excrescent schwa to break up an obstruent cluster of different voicing settings. 
+
+`∅ > ə / [-son,ɣvoi] __ [-son,ǃɣvoi]`
+
+Support for negative alpha marking was developed in September and October 2025, and debuted in late October 2025. While this file originally stipulated that they would be only marked with a "!", at present there is support writing them with either '-', as is more common, or '!', as is arguably more computationally secure (i.e. '-αvoi' and 'ǃαvoi' both work, and mean the same thing). 
+
+Note that if you are using a custom of feature list, and you have two features whose names could become identical by adding a character onto the beginning (e.g. "tr" for "trill" and then "atr" for "advanced tongue root"), if you also use that character ("a" in this case) as an alpha value, you cannot use it for a negative alpha, to preempt any possible confusion (e.g. does "-atr" indicate a negative value for advanced tongue root, or a negated alpha value for trill)? With the default feature set, there are no pair of features that would cause this error, however. 
+
+Given that support for negative alpha features is relatively new, there may be some bugs -- please let me know if you find any. 
+
 
 ### Stress to tensing rule
 
