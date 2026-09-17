@@ -48,7 +48,7 @@ Comments are a good place to note possible alternative etymologies, or other con
 
 Comments for an etymon can be retrieved within a run of DiaSim: from the main suite, go to the lexical query menu (option `3`) and then choose option `8` to retrieve comments. 
 
-### Form ID flag ɸ
+### Lexical entry IDs, and custom ID flag ɸ
 
 In DiaSim, each etymon has a unique ID. 
 In output files, this ID is printed and may be used to retrieve info about the the etymon, such as edit distance between the forms of CFR-predicted and observed outcomes. 
@@ -64,6 +64,7 @@ DiaSim allows one to make *custom IDs* for lexical entries by flagging them with
 All material after a `ɸ` within a comment (e.g. after `$`) will be understood as part of the entry's ID by DiaSim.
 The first use case of this capability, for example, was [in a pipeline in which CFR informed analysis on the patterning of analogy in French verbal paradigms](https://www.cambridge.org/core/journals/language/article/effects-of-sound-change-vs-analogy-on-paradigm-complexity/0C996FDB49197E89D76153CF24D3D050): the ID number of each form indicated what verb it belonged to, and what morphosyntactic features it was marked for (e.g. 3sg, present, subjunctive...). 
 Note that you cannot use custom IDs that consist only of numbers and/or numbers and spaces, and you each custom ID must be unique. 
+Each entry will have a numeric ID assigned by counting whether custom IDs are also used or not. 
 
 ## Header
 
