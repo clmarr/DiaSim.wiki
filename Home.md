@@ -17,3 +17,15 @@ Coming soon:
 - how to use DiaSim for related languages in parallel. 
 
 This wiki is an ongoing project, so let me know if there is something I missed. 
+In the remainder of this page, I will try to address some stumbling blocks that may occur when one first starts using DiaSim. 
+
+## System requirements
+
+In order to run DiaSim, you need Java installed on your computer. 
+DiaSim has been successfully run with extensive usage with Java SE 8, 11, 17, 21, and 25; it is written to avoid differences between these.
+However, it is probably best to use SE 21, which has been used the most. 
+At time of writing, Java SE 27 had just been released the previous day, so any possible issues are likely stil undetected. 
+
+
+## Printing IPA characters
+
