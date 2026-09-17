@@ -13,7 +13,6 @@ Information on how to run DiaSim can be found here: [https://github.com/clmarr/D
 
 Coming soon: 
 - information on how to use the Python scripts in this repository
-- tips for installation and the usage of DiaSim with Git
 - how to use DiaSim for related languages in parallel. 
 
 This wiki is an ongoing project, so let me know if there is something I missed. 
@@ -230,3 +229,19 @@ Nevertheless, it is common to have issues printing symbols if you are using DiaS
 
 It may help to download fonts that are designed to support IPA characters. 
 I personally prefer [Gentium, which may be downloaded here (click).](https://software.sil.org/gentium/download/). 
+
+## DiaSim and GitHub : best practices
+
+It is best practice to do your cascade debugging work in a regularly updated, version-retrievable repository. 
+This allows both you and your peers to see how you reached your solution, and go back to previous states in the debugging process. 
+It also makes mass comparison between the file outputs of different runs possible. 
+GitHub is a great option, and you already are using it to use DiaSim. 
+Every major cascade calibration project should have its own repository, as his been the longstanding practice among DiaSim users. 
+With every major change, there should be a new commit, and a new printout of files. 
+
+### DiaSim and GitHub Desktop 
+
+GitHub Desktop presents, with pleasing aesthetics, version comparison between your most recent changes and the previous version (green is the new version, red is the old). 
+There are many great ways this can be used to inform the debugging process. 
+You can look at lexical derivation files for what changed in them. 
+In particular, as well, the file ending in `resultEditDistances` in your run folder (flagged with `-out`) will show which words' outputs have been changed. 
