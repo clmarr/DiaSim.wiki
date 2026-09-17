@@ -105,3 +105,12 @@ For each listed phone-to-phone confusion, the percentage of errant words compris
 ### `7`: Testing effects of a proposed cascade edit
 
 If you have an idea of what an edit in your cascade should be, you can test it with this tool. DiaSim can show you if the potential edit would lead to a more accurate forward reconstruction. This menu includes the command "get rule effects <RULE NUMBER>" whereby you can see all etyma changed, and how they were changed, by the rule with the number <RULE NUMBER>. (*This section will be expanded with more detail as the system is further developed.*)
+
+### `8`: Printing how many etyma each rule applies to
+
+It is best practice to avoid having rules that apply to few or zero etyma. 
+Pressing `8` in the suite menu will print every rule and its *domain*: how many etyma it affects.
+Rules with disjunctions in their prior or posterior contexts will be counted as separate rules, so their counts should be aggregated by the user. 
+
+ 
+
