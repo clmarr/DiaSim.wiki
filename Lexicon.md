@@ -50,6 +50,21 @@ Comments for an etymon can be retrieved within a run of DiaSim: from the main su
 
 ### Form ID flag ɸ
 
+In DiaSim, each etymon has a unique ID. 
+In output files, this ID is printed and may be used to retrieve info about the the etymon, such as edit distance between the forms of CFR-predicted and observed outcomes. 
+IDs are also used within DiaSim to retrieve information about the etymon, such as its form at a given point, or its phonological history as forward reconstructed from its ancestral form by the cascade. 
+
+By default, each etymon has an *ID number*. 
+These are produced by counting up from 0: the first etymon DiaSim sees has the ID number `0`, the second has `1', etc.
+However, many users may want to use something else for various reasons. 
+First of all, this ID number will change if any etyma are inserted in the lexicon file above it, and this could complicate automated comparison between the outputs of different runs that you may want to perform.
+Secondly, with custom IDs, you can insert information that would help you perform such analyses on the results of CFR.
+
+DiaSim allows one to make *custom IDs* for lexical entries by flagging them with `ɸ` in the comment. 
+All material after a `ɸ` within a comment (e.g. after `$`) will be understood as part of the entry's ID by DiaSim.
+The first use case of this capability, for example, was [in a pipeline in which CFR informed analysis on the patterning of analogy in French verbal paradigms](https://www.cambridge.org/core/journals/language/article/effects-of-sound-change-vs-analogy-on-paradigm-complexity/0C996FDB49197E89D76153CF24D3D050): the ID number of each form indicated what verb it belonged to, and what morphosyntactic features it was marked for (e.g. 3sg, present, subjunctive...). 
+Note that you cannot use custom IDs that consist only of numbers and/or numbers and spaces, and you each custom ID must be unique. 
+
 ## Header
 
 At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how *columns* in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line declaring, in order, the names of all stages being used: input first, output last, and intermediate stages (if there are any) in between. Each row below, pertaining to etyma, will have a cell in each column, and information in that cell, if any, pertains to the (reflex of the etymon) at that stage.
