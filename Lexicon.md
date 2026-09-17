@@ -64,7 +64,7 @@ DiaSim allows one to make *custom IDs* for lexical entries by:
  - flagging them with `ɸ` in the comment.
  - one must also have the command `-use_form_ID` in your call of DiaSim. 
  
-All material after a `ɸ` within a comment (e.g. after `$`) will be understood as part of the entry's ID by DiaSim.
+All material after the *last* `ɸ` within a comment (e.g. after `$`) will be understood as part of the entry's ID by DiaSim.
 The first use case of this capability, for example, was [in a pipeline in which CFR informed analysis on the patterning of analogy in French verbal paradigms](https://www.cambridge.org/core/journals/language/article/effects-of-sound-change-vs-analogy-on-paradigm-complexity/0C996FDB49197E89D76153CF24D3D050): the ID number of each form indicated what verb it belonged to, and what morphosyntactic features it was marked for (e.g. 3sg, present, subjunctive...). 
 Note that you cannot use custom IDs that consist only of numbers and/or numbers and spaces, and you each custom ID must be unique. 
 Each entry will have a numeric ID assigned by counting whether custom IDs are also used or not. 
