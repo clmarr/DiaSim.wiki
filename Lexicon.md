@@ -77,7 +77,10 @@ Also, make sure that the order in which stages are flagged in the cascade does n
 
 When no header is detected, as of March 2025, DiaSim will assume the stages, based on the presence of gold or black stages in the cascade (see **Stages** below), but any gold stages flagged in the cascade will be "blackened". 
 
-Subsequent versions of DiaSim may allow users to indicate that they'd like to start "midway" in the cascade by using the name of a stage declared in the middle of the cascade file for the input column -- in this case, only rules and stages declared after that point will be reached in simulation.
-This capability has not yet been implemented as of March 2025. 
-UPDATE: As of July 2, 2025, this capability was just released. Although debugging has been done, there may still be bugs associated with it, however -- please let me know, if so. 
+From June 2, 2025, onward, DiaSim now allows users to start a forward reconstruction 'midway' in the cascade. 
+In this case, DiaSim will compute only rules and (later) stages declared after the onset of that 'midway starting point' stage. 
+If there is no header, the first column of the lexicon file should have the forms that etyma had *at the point of that 'midway starting stage'*, not earlier or later.
+If there is a header, stages earlier than the starting point stage will be ignored. 
+Example usage cases for midway starting points include testing the outcomes of only words that entered the lexicon at or after that point (e.g. Latin borrowings into Proto-Albanian), or cases where two related languages branch off at that point. 
+Extensive debugging has been done, but a few bugs may still remain in runs with a midway start, with remaining issues most likely to be found in files produced in a run. If you find any, please let me know. 
 
