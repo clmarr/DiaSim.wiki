@@ -246,7 +246,7 @@ There are many great ways this can be used to inform the debugging process.
 You can look at lexical derivation files for what changed in them. 
 In particular, as well, the file ending in `resultEditDistances` in your run folder (flagged with `-out`) will show which words' outputs have been changed. 
 
-## Cascade comparison python script
+## Cascade comparison Python script
 
 If you want to see if two cascades produce identical outputs for a given a lexicon of words, you may use the python script `areCascadesEquivalent.py` (this requires Python to be installed on your computer to run). 
 Call it as follows: 
