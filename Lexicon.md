@@ -40,6 +40,16 @@ If `...` is used when a previous stage's column in a given row had content, DiaS
 Conversely, if there is content in a column for which previous column's in the row contained `...`, DiaSim will interpret this as a word *entering* the lexicon at this point (i.e. coinage, borrowing, etc.). 
 For an etymon that is *unattested* at a given stage, instead use `>*`, and no insertion or deletion will be made. 
 
+## Comments 
+
+It is recommended to leave info about each lexical entry in a comment (flagged with `$` -- anything after the `$` will be treated as part of the comment by DiaSim). 
+At a minimum, this should include a source for the etymology, the orthography (esp. if not predictable from phonological form by a non-native speaker), and the meaning if it is not obvious (e.g. the word being a known English word). 
+Comments are a good place to note possible alternative etymologies, or other concerns about the security of the etymology, such as a high likelihood of the form having been affected by analogy at some point. 
+
+Comments for an etymon can be retrieved within a run of DiaSim: from the main suite, go to the lexical query menu (option `3`) and then choose option `8` to retrieve comments. 
+
+### Form ID flag ɸ
+
 ## Header
 
 At the beginning of a lexicon, a file header can be included to provide information to DiaSim about how *columns* in the lexicon are to be tied to stages in the cascade. The header must be flagged with a `=` at the beginning of the line. Simply put, the header is a single line declaring, in order, the names of all stages being used: input first, output last, and intermediate stages (if there are any) in between. Each row below, pertaining to etyma, will have a cell in each column, and information in that cell, if any, pertains to the (reflex of the etymon) at that stage.
