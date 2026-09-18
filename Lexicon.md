@@ -48,6 +48,8 @@ Comments are a good place to note possible alternative etymologies, or other con
 
 Comments for an etymon can be retrieved within a run of DiaSim: from the main suite, go to the lexical query menu (option `3`) and then choose option `8` to retrieve comments. 
 
+**Beware that if you are using custom IDs, any material after the last 'ɸ' character in a comment will be treated as part of the id. Therefore, do not include 'ɸ' in IDs. (see below)**
+
 ### Lexical entry IDs, and custom ID flag ɸ
 
 In DiaSim, each etymon has a unique ID. 
