@@ -39,3 +39,19 @@ Duplicates will be flagged unless they both have different form IDs (see Lexicon
 ```text
 python3 alphabetize.py -input <your-input-file-location> -output <your-output-file-location> -silent
 ```
+
+By default, this will be alphabetic. 
+To use the order that symbols appear in your symbolDefs file, you can put the symbol defs file location after the flag `-alphabet` as seen below:
+
+```text
+python3 alphabetize.py -i <input> -o <output> -alphabet symbolDefs.csv
+```
+
+(if you are not using symbolDefs.csv, replace it with the file you are using).
+
+By default, this will also sort by the last column (stage) in the lexicon file with actual phonological formal content (i.e. not the unattested or absent lexeme marker). To change this behavior and sort by a specific column, flag the column number you want to sort by after `-c` or `column`, as below. It has to be an actual column that exists in your lexicon file, or there will be errors. 
+Note that the column count starts at `0` -- the text below sorts by the third column from the left -- column `2`. 
+
+```text
+python3 alphabetize.py -i <input> -o <output> -c 2
+```
