@@ -79,7 +79,7 @@ Specifying a lexicon, cascade, and run name:
 
 - `-out <run_name>`, where <run_name> is the name you want the folder with all resulting forward-reconstructions and analysis files to be placed
 
-- `-lex <filename>` -- sets the file with the etyma to implement sound changes on (see the [**Lexicon**](https://github.com/clmarr/DiaSim/wiki/Lexicon) page of the wiki). You may also use ``-words`` (and actually, any flag starting in `-lex` will be treated as this). 
+- `-lex <filename>` -- sets the file with the etyma to implement sound changes on (see the [**Lexicon**](https://github.com/clmarr/DiaSim/wiki/Lexicon) page). You may also use ``-words`` (and actually, any flag starting in `-lex` will be treated as this). 
   
 - `-rules <cascade_file>` -- sets the file with the ordered sound changes to realize upon the lexicon. Instead of ``-rules`` you may instead use ``-cascade``. 
 
@@ -94,15 +94,15 @@ It is recommended that you store files that DiaSim will operate on in a folder t
 
 Additional options:
 
-- `-diacrit <filename>` -- allows you to use a custom diacritics file (cf. [**Representations**](https://github.com/clmarr/DiaSim/wiki/Representations) on the wiki). If you use just `-diacrit`, the standard diacritics file will be used. It is recommended to use diacritics if you are using features in rule outputs, as otherwise if your rules end up producing a feature combination without a symbol explicitly dedicated to it in the symbol definitions file (see below), it will appear as a question mark followed by a number. 
+- `-diacrit <filename>` -- allows you to use a custom diacritics file (cf. [**Representations**](https://github.com/clmarr/DiaSim/wiki/Representations)). If you use just `-diacrit`, the standard diacritics file will be used. It is recommended to use diacritics if you are using features in rule outputs, as otherwise if your rules end up producing a feature combination without a symbol explicitly dedicated to it in the symbol definitions file (see below), it will appear as a question mark followed by a number. 
  
-- `-symbols <symbol_file>`  -- allows you to use a symbol definitions file other than symbolDefs.csv (on how to make these, you can follow the rubric of that file and/or consult the [**Representations**](https://github.com/clmarr/DiaSim/wiki/Representations) page of the wiki)
+- `-symbols <symbol_file>`  -- allows you to use a symbol definitions file other than symbolDefs.csv (on how to make these, you can follow the rubric of that file and/or consult the [**Representations**](https://github.com/clmarr/DiaSim/wiki/Representations) page)
 
 - `-shorthands <filename.tsv>` -- allows you to use a shorthands file,  to use shorthands for phonological classes other than the default set stored in `phonClassShortHands.tsv` (e.g. C = [+cons], W (glide) = [-cons,-syl], etc.). This must be .tsv file with two columns: the shorthands in the first (left) column, and the features they correspond to in the second (right) column. The features must also exist in your symbol definitions file (see above). 
 
-- `-impl <filename>` -- allows you to use a feature implications file other than the default FeatureImplications (cf. [**Representations**](https://github.com/clmarr/DiaSim/wiki/Representations) on the wiki)
+- `-impl <filename>` -- allows you to use a feature implications file other than the default FeatureImplications (cf. [**Representations**](https://github.com/clmarr/DiaSim/wiki/Representations))
   
-- `-idcost <a number>` -- sets the cost of insertion and deletion for computing edit distances (cf. [**Metrics**](https://github.com/clmarr/DiaSim/wiki/Metrics) on the wiki)
+- `-idcost <a number>` -- sets the cost of insertion and deletion for computing edit distances (cf. [**Metrics**](https://github.com/clmarr/DiaSim/wiki/Metrics))
 
 - `-files_only' -- run to create derivation and accuracy report files only. Will not stop. Intended for use in command line or as part of external workflows. 
 
@@ -170,7 +170,7 @@ Bash:
 
 A lexicon file contains your collection of etyma to be processed. It contains a series of attested lexical items from a starting point ("input stage"), optionally followed by any number of series of attested forms of those words from later stages ("gold stages"). DiaSim iterates through your cascade of rules (see below), applies changes to this lexicon, and computes output forms, which can be compared to your gold stages. DiaSim can provide details on any discrepancies between computed results and what is actually observed in the gold stages.
 
-More information on lexica can be found on the [**Lexicon**](https://github.com/clmarr/DiaSim/wiki/Lexicon) page of the wiki.
+More information on lexica can be found on the [**Lexicon**](https://github.com/clmarr/DiaSim/wiki/Lexicon) page.
 
 ## Cascade file
 
@@ -178,7 +178,7 @@ A cascade file contains your ordered list of sound change rules that you desire 
 
 The rules that make up a cascade are in the conventional sound change notation, that is to say, `A > B / C __ D`.
 
-More information on cascades can be found on the [**Cascade**](https://github.com/clmarr/DiaSim/wiki/Cascade) page of the wiki.
+More information on cascades can be found on the [**Cascade**](https://github.com/clmarr/DiaSim/wiki/Cascade) page.
 
 ## Output data
 
