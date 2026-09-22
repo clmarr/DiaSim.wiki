@@ -55,3 +55,22 @@ Note that the column count starts at `0` -- the text below sorts by the third co
 ```text
 python3 alphabetize.py -i <input> -o <output> -c 2
 ```
+
+## Initializing a column for a stage in a lexicon 
+
+You can add a stage with "default" forms using the script `init_column_stage.py`. 
+If a word was present at an earlier stage, it will be initialized as *unattested* for this stage. 
+If is not present at an earlier stage, it will be initialized as *absent*. 
+
+An example call may be seen below: 
+
+```text
+python3 ..\DiaSim\init_column_stage.py -p 1 -n "Common Romanian" -l "RoLLex.txt" -o "RoLLAPS.txt"
+```
+The stage being initialized, flagged by `-n` (or `--name`) is `"Common Romanian"`. 
+
+It is being initialized at position `1`, which means it is after the first existing stage. To make it the first stage, use `0`. To place it after the nth stage, use the same number n. The flag controlling this, `-p`, can also be substituted with `--position`. 
+
+`"RoLLex.txt` is the input lexicon, flagged by `-i`, or `--input`. 
+
+The *output* (`-o`, or `--output`) is `"RoLLAPS.txt"`. 
