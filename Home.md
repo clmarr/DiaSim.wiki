@@ -245,18 +245,3 @@ GitHub Desktop presents, with pleasing aesthetics, version comparison between yo
 There are many great ways this can be used to inform the debugging process. 
 You can look at lexical derivation files for what changed in them. 
 In particular, as well, the file ending in `resultEditDistances` in your run folder (flagged with `-out`) will show which words' outputs have been changed. 
-
-## Cascade comparison Python script
-
-If you want to see if two cascades produce identical outputs for a given a lexicon of words, you may use the python script `areCascadesEquivalent.py` (this requires Python to be installed on your computer to run). 
-Call it as follows: 
-
-```text
- python3 areCascadesEquivalent.py --lex <your-lexicon-file> --casc1 <your-first-cascade> --casc2 <your-second-cascade>
-```
-
-By default, the folder with run directories for each of these will be deleted. If you would like to preserve it somewhere, add the following to the run command: `--saveTo <location-to-save-it-to>`.
-
-If you want to use custom feature-symbol mappings rather than symbolDefs.csv: `--features <location-of-mapping-file>`.
-
-If you want to use a custom feature implications file, add: `--impls <custom-impls-file-loc>`.
