@@ -74,3 +74,17 @@ It is being initialized at position `1`, which means it is after the first exist
 `"RoLLex.txt` is the input lexicon, flagged by `-i`, or `--input`. 
 
 The *output* (`-o`, or `--output`) is `"RoLLAPS.txt"`. 
+
+## Change the form of a phoneme
+
+Sometimes we change either how a phoneme is transcribed, what its underlying form is, or both. 
+The script `transcription_change.py`, given a lexicon file (flagged with `-f` or `--file`) changes one phoneme to another wherever it occurs in a certain column (`-c`, `-column`), and overwrites the lexicon file it operates on. 
+The phoneme that is changed is flagged as `-m` or `--mutandum`; flag what should replace it with `-r` or `--result`.
+An example changing stressed `*ˈə` to `*ˈɤ` for Common Romanian is shown below.
+
+```text
+python3 ..\DiaSim\transcription_change.py -f "RoLLAPS.txt" -c 2 -m ˈə -r ˈɤ
+```
+
+Instead of flagging the column number, you may use `-s` or `--stage` to flag the stage name. 
+
