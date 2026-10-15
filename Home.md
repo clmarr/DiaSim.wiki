@@ -23,8 +23,7 @@ In the remainder of this page, I will try to address some stumbling blocks that 
 In order to run DiaSim, you need Java installed on your computer. 
 DiaSim has been successfully run with extensive usage with Java SE 8, 11, 17, 21, and 25; it is written to avoid differences between these.
 However, it is probably best to use SE 21, which has been used the most. 
-At time of writing, Java SE 27 had just been released the previous day, so any possible issues are likely stil undetected. 
-
+As of October 2026, there appears to be an issue with SE 27, which was just recently released, that occurs on some but not all systems. This will be investigated and fixed in due time.
 
 
 ## Running DiaSim
